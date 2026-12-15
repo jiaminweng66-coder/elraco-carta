@@ -59,7 +59,7 @@ header p { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
 summary:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 12px; }
 
 /* ---- carta ---- */
-main { max-width: 640px; margin: 0 auto; padding: 4px 18px 56px; border-top: 1px solid var(--line); }
+main { max-width: 640px; margin: 0 auto; padding: 4px 18px 24px; border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
 summary {
   display: flex; align-items: center; gap: 12px; padding: 22px 2px; cursor: pointer; list-style: none;
@@ -98,9 +98,55 @@ li.np { grid-template-columns: 1fr auto; padding: 14px 0; }
 }
 .n { font-size: 1.08rem; font-weight: 500; overflow-wrap: anywhere; }
 .p { font-size: 1.12rem; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
-footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 18px 36px; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 18px 110px; }
 footer p { margin: 6px 0; }
 footer p:first-child { color: var(--cream); font-weight: 500; }
+
+/* ---- pedido ---- */
+.r { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.q { display: inline-flex; align-items: center; gap: 2px; }
+.q button, .ol button {
+  all: unset; box-sizing: border-box; display: grid; place-items: center; width: 40px; height: 40px; cursor: pointer;
+  border-radius: 50%; border: 1.5px solid var(--amber); color: var(--amber); font-size: 1.4rem; line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.q button:active, .ol button:active { background: rgba(255,181,71,.18); }
+.q button:focus-visible, .ol button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.q b { min-width: 30px; text-align: center; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--night) 40%); display: none;
+}
+#bar.on { display: block; }
+#bar button, .go {
+  all: unset; box-sizing: border-box; display: block; width: 100%; max-width: 612px; margin: 0 auto; padding: 15px 18px; cursor: pointer;
+  text-align: center; border-radius: 14px; background: var(--amber); color: #1b1305; font-weight: 700; font-size: 1.05rem;
+}
+#bar button:focus-visible, .go:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+#od .go { margin-top: 16px; }
+.go.alt { background: transparent; color: var(--cream); border: 1.5px solid var(--line); margin-top: 10px; }
+#od { justify-content: flex-end; }
+#od[open] { display: flex; align-items: stretch; justify-content: flex-end; }
+#od .sheet {
+  background: var(--night); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 18px 18px max(18px, env(safe-area-inset-bottom));
+  max-height: 88dvh; overflow-y: auto; width: 100%; max-width: 640px; margin: 0 auto;
+}
+#od h3 { margin: 0 0 6px; font: 400 1.8rem/1.1 "Anton", Impact, sans-serif; color: var(--cream); }
+.ol { list-style: none; margin: 0; padding: 0; }
+.ol li { grid-template-columns: 1fr auto; padding: 10px 0; }
+.ol .q { gap: 2px; }
+.ol .s { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 10px; }
+.ol .rr { display: flex; align-items: center; }
+.tot { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; padding: 14px 0 6px; }
+.tot span:last-child { color: var(--amber); }
+#od label { display: block; margin-top: 12px; color: var(--muted); font-size: .92rem; }
+#od input {
+  display: block; width: 100%; margin-top: 6px; padding: 13px 14px; font: inherit; font-size: 1.05rem; color: var(--cream);
+  background: #222a39; border: 1.5px solid var(--line); border-radius: 12px;
+}
+#od input:focus-visible { outline: 2px solid var(--amber); }
+#od .note { margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
+#od .sheetx { float: right; }
 
 /* ---- foto grande ---- */
 dialog {
@@ -133,95 +179,109 @@ dialog .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right:
 <main>
 <details id="ofertas-desayuno"><summary><h2>Ofertas desayuno</h2><span class="cnt">11</span></summary>
 <ul>
-<li><button class="ph" type="button" data-full="img/118.jpg" data-n="Café + croissant" data-p="2,30 €" aria-label="Ver foto: Café + croissant"><img src="img/t/118.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + croissant</span><span class="p">2,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/119.jpg" data-n="Café + donut de azúcar" data-p="2,30 €" aria-label="Ver foto: Café + donut de azúcar"><img src="img/t/119.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + donut de azúcar</span><span class="p">2,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/120.jpg" data-n="Café + gofre de chocolate" data-p="3,50 €" aria-label="Ver foto: Café + gofre de chocolate"><img src="img/t/120.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + gofre de chocolate</span><span class="p">3,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/121.jpg" data-n="Café + crepe" data-p="4,50 €" aria-label="Ver foto: Café + crepe"><img src="img/t/121.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe</span><span class="p">4,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/122.jpg" data-n="Café + crepe de jamón dulce y queso" data-p="4,50 €" aria-label="Ver foto: Café + crepe de jamón dulce y queso"><img src="img/t/122.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe de jamón dulce y queso</span><span class="p">4,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/123.jpg" data-n="Café + mini bocadillo" data-p="2,90 €" aria-label="Ver foto: Café + mini bocadillo"><img src="img/t/123.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + mini bocadillo</span><span class="p">2,90 €</span></li>
-<li><button class="ph" type="button" data-full="img/124.jpg" data-n="Café + medio bocadillo" data-p="3,30 €" aria-label="Ver foto: Café + medio bocadillo"><img src="img/t/124.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + medio bocadillo</span><span class="p">3,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/125.jpg" data-n="Café + tostada" data-p="2,90 €" aria-label="Ver foto: Café + tostada"><img src="img/t/125.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + tostada</span><span class="p">2,90 €</span></li>
-<li><button class="ph" type="button" data-full="img/126.jpg" data-n="Café + bikini" data-p="3,90 €" aria-label="Ver foto: Café + bikini"><img src="img/t/126.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + bikini</span><span class="p">3,90 €</span></li>
-<li><button class="ph" type="button" data-full="img/127.jpg" data-n="Refresco + frankfurt" data-p="3,90 €" aria-label="Ver foto: Refresco + frankfurt"><img src="img/t/127.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + frankfurt</span><span class="p">3,90 €</span></li>
-<li><button class="ph" type="button" data-full="img/128.jpg" data-n="Refresco + medio bocadillo" data-p="3,90 €" aria-label="Ver foto: Refresco + medio bocadillo"><img src="img/t/128.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + medio bocadillo</span><span class="p">3,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/118.jpg" data-n="Café + croissant" data-p="2,30 €" aria-label="Ver foto: Café + croissant"><img src="img/t/118.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + croissant</span><div class="r"><span class="p">2,30 €</span><span class="q" data-id="1" data-n="Café + croissant" data-c="230"></span></div></li>
+<li><button class="ph" type="button" data-full="img/119.jpg" data-n="Café + donut de azúcar" data-p="2,30 €" aria-label="Ver foto: Café + donut de azúcar"><img src="img/t/119.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + donut de azúcar</span><div class="r"><span class="p">2,30 €</span><span class="q" data-id="2" data-n="Café + donut de azúcar" data-c="230"></span></div></li>
+<li><button class="ph" type="button" data-full="img/120.jpg" data-n="Café + gofre de chocolate" data-p="3,50 €" aria-label="Ver foto: Café + gofre de chocolate"><img src="img/t/120.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + gofre de chocolate</span><div class="r"><span class="p">3,50 €</span><span class="q" data-id="3" data-n="Café + gofre de chocolate" data-c="350"></span></div></li>
+<li><button class="ph" type="button" data-full="img/121.jpg" data-n="Café + crepe" data-p="4,50 €" aria-label="Ver foto: Café + crepe"><img src="img/t/121.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="4" data-n="Café + crepe" data-c="450"></span></div></li>
+<li><button class="ph" type="button" data-full="img/122.jpg" data-n="Café + crepe de jamón dulce y queso" data-p="4,50 €" aria-label="Ver foto: Café + crepe de jamón dulce y queso"><img src="img/t/122.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe de jamón dulce y queso</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="5" data-n="Café + crepe de jamón dulce y queso" data-c="450"></span></div></li>
+<li><button class="ph" type="button" data-full="img/123.jpg" data-n="Café + mini bocadillo" data-p="2,90 €" aria-label="Ver foto: Café + mini bocadillo"><img src="img/t/123.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + mini bocadillo</span><div class="r"><span class="p">2,90 €</span><span class="q" data-id="6" data-n="Café + mini bocadillo" data-c="290"></span></div></li>
+<li><button class="ph" type="button" data-full="img/124.jpg" data-n="Café + medio bocadillo" data-p="3,30 €" aria-label="Ver foto: Café + medio bocadillo"><img src="img/t/124.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + medio bocadillo</span><div class="r"><span class="p">3,30 €</span><span class="q" data-id="7" data-n="Café + medio bocadillo" data-c="330"></span></div></li>
+<li><button class="ph" type="button" data-full="img/125.jpg" data-n="Café + tostada" data-p="2,90 €" aria-label="Ver foto: Café + tostada"><img src="img/t/125.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + tostada</span><div class="r"><span class="p">2,90 €</span><span class="q" data-id="8" data-n="Café + tostada" data-c="290"></span></div></li>
+<li><button class="ph" type="button" data-full="img/126.jpg" data-n="Café + bikini" data-p="3,90 €" aria-label="Ver foto: Café + bikini"><img src="img/t/126.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + bikini</span><div class="r"><span class="p">3,90 €</span><span class="q" data-id="9" data-n="Café + bikini" data-c="390"></span></div></li>
+<li><button class="ph" type="button" data-full="img/127.jpg" data-n="Refresco + frankfurt" data-p="3,90 €" aria-label="Ver foto: Refresco + frankfurt"><img src="img/t/127.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + frankfurt</span><div class="r"><span class="p">3,90 €</span><span class="q" data-id="10" data-n="Refresco + frankfurt" data-c="390"></span></div></li>
+<li><button class="ph" type="button" data-full="img/128.jpg" data-n="Refresco + medio bocadillo" data-p="3,90 €" aria-label="Ver foto: Refresco + medio bocadillo"><img src="img/t/128.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + medio bocadillo</span><div class="r"><span class="p">3,90 €</span><span class="q" data-id="11" data-n="Refresco + medio bocadillo" data-c="390"></span></div></li>
 </ul>
 </details>
 <details id="bocadillos"><summary><h2>Bocadillos</h2><span class="cnt">21</span></summary>
 <h3>Bikinis</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/143.jpg" data-n="Bikini" data-p="3,00 €" aria-label="Ver foto: Bikini"><img src="img/t/143.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini</span><span class="p">3,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/144.jpg" data-n="Bikini de bacon y queso" data-p="4,50 €" aria-label="Ver foto: Bikini de bacon y queso"><img src="img/t/144.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini de bacon y queso</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/143.jpg" data-n="Bikini" data-p="3,00 €" aria-label="Ver foto: Bikini"><img src="img/t/143.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini</span><div class="r"><span class="p">3,00 €</span><span class="q" data-id="12" data-n="Bikini" data-c="300"></span></div></li>
+<li><button class="ph" type="button" data-full="img/144.jpg" data-n="Bikini de bacon y queso" data-p="4,50 €" aria-label="Ver foto: Bikini de bacon y queso"><img src="img/t/144.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini de bacon y queso</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="13" data-n="Bikini de bacon y queso" data-c="450"></span></div></li>
 </ul>
 <h3>Calientes</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/44.jpg" data-n="Bocadillo de lomo" data-p="5,00 €" aria-label="Ver foto: Bocadillo de lomo"><img src="img/t/44.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/131.jpg" data-n="Bocadillo de bacon" data-p="5,00 €" aria-label="Ver foto: Bocadillo de bacon"><img src="img/t/131.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de bacon</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/132.jpg" data-n="Bocadillo de pechuga" data-p="5,00 €" aria-label="Ver foto: Bocadillo de pechuga"><img src="img/t/132.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de pechuga</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/133.jpg" data-n="Medio bocadillo de lomo" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de lomo"><img src="img/t/133.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de lomo</span><span class="p">3,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/134.jpg" data-n="Medio bocadillo de bacon" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de bacon"><img src="img/t/134.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de bacon</span><span class="p">3,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/135.jpg" data-n="Medio bocadillo de pechuga" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de pechuga"><img src="img/t/135.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de pechuga</span><span class="p">3,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/136.jpg" data-n="Bocadillo de tortilla francesa" data-p="4,50 €" aria-label="Ver foto: Bocadillo de tortilla francesa"><img src="img/t/136.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla francesa</span><span class="p">4,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/137.jpg" data-n="Bocadillo de tortilla con atún" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con atún"><img src="img/t/137.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con atún</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/138.jpg" data-n="Bocadillo de tortilla con queso" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con queso"><img src="img/t/138.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con queso</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/139.jpg" data-n="Vegetal de pollo" data-p="6,50 €" aria-label="Ver foto: Vegetal de pollo"><img src="img/t/139.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de pollo</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/140.jpg" data-n="Vegetal de atún" data-p="6,50 €" aria-label="Ver foto: Vegetal de atún"><img src="img/t/140.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de atún</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/141.jpg" data-n="Serranito" data-p="6,50 €" aria-label="Ver foto: Serranito"><img src="img/t/141.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Serranito</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/142.jpg" data-n="Bocadillo de lomo, bacon y queso" data-p="6,50 €" aria-label="Ver foto: Bocadillo de lomo, bacon y queso"><img src="img/t/142.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo, bacon y queso</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/44.jpg" data-n="Bocadillo de lomo" data-p="5,00 €" aria-label="Ver foto: Bocadillo de lomo"><img src="img/t/44.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="14" data-n="Bocadillo de lomo" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/131.jpg" data-n="Bocadillo de bacon" data-p="5,00 €" aria-label="Ver foto: Bocadillo de bacon"><img src="img/t/131.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de bacon</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="15" data-n="Bocadillo de bacon" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/132.jpg" data-n="Bocadillo de pechuga" data-p="5,00 €" aria-label="Ver foto: Bocadillo de pechuga"><img src="img/t/132.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de pechuga</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="16" data-n="Bocadillo de pechuga" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/133.jpg" data-n="Medio bocadillo de lomo" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de lomo"><img src="img/t/133.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de lomo</span><div class="r"><span class="p">3,30 €</span><span class="q" data-id="17" data-n="Medio bocadillo de lomo" data-c="330"></span></div></li>
+<li><button class="ph" type="button" data-full="img/134.jpg" data-n="Medio bocadillo de bacon" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de bacon"><img src="img/t/134.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de bacon</span><div class="r"><span class="p">3,30 €</span><span class="q" data-id="18" data-n="Medio bocadillo de bacon" data-c="330"></span></div></li>
+<li><button class="ph" type="button" data-full="img/135.jpg" data-n="Medio bocadillo de pechuga" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de pechuga"><img src="img/t/135.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de pechuga</span><div class="r"><span class="p">3,30 €</span><span class="q" data-id="19" data-n="Medio bocadillo de pechuga" data-c="330"></span></div></li>
+<li><button class="ph" type="button" data-full="img/136.jpg" data-n="Bocadillo de tortilla francesa" data-p="4,50 €" aria-label="Ver foto: Bocadillo de tortilla francesa"><img src="img/t/136.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla francesa</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="20" data-n="Bocadillo de tortilla francesa" data-c="450"></span></div></li>
+<li><button class="ph" type="button" data-full="img/137.jpg" data-n="Bocadillo de tortilla con atún" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con atún"><img src="img/t/137.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con atún</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="21" data-n="Bocadillo de tortilla con atún" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/138.jpg" data-n="Bocadillo de tortilla con queso" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con queso"><img src="img/t/138.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con queso</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="22" data-n="Bocadillo de tortilla con queso" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/139.jpg" data-n="Vegetal de pollo" data-p="6,50 €" aria-label="Ver foto: Vegetal de pollo"><img src="img/t/139.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de pollo</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="23" data-n="Vegetal de pollo" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/140.jpg" data-n="Vegetal de atún" data-p="6,50 €" aria-label="Ver foto: Vegetal de atún"><img src="img/t/140.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de atún</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="24" data-n="Vegetal de atún" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/141.jpg" data-n="Serranito" data-p="6,50 €" aria-label="Ver foto: Serranito"><img src="img/t/141.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Serranito</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="25" data-n="Serranito" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/142.jpg" data-n="Bocadillo de lomo, bacon y queso" data-p="6,50 €" aria-label="Ver foto: Bocadillo de lomo, bacon y queso"><img src="img/t/142.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo, bacon y queso</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="26" data-n="Bocadillo de lomo, bacon y queso" data-c="650"></span></div></li>
 </ul>
 <h3>Extras</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/148.jpg" data-n="Queso extra" data-p="0,50 €" aria-label="Ver foto: Queso extra"><img src="img/t/148.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Queso extra</span><span class="p">0,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/148.jpg" data-n="Queso extra" data-p="0,50 €" aria-label="Ver foto: Queso extra"><img src="img/t/148.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Queso extra</span><div class="r"><span class="p">0,50 €</span><span class="q" data-id="27" data-n="Queso extra" data-c="50"></span></div></li>
 </ul>
 <h3>Frankfurts</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/145.jpg" data-n="Frankfurt pan de barra" data-p="5,00 €" aria-label="Ver foto: Frankfurt pan de barra"><img src="img/t/145.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt pan de barra</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/146.jpg" data-n="Medio frankfurt pan de barra" data-p="3,30 €" aria-label="Ver foto: Medio frankfurt pan de barra"><img src="img/t/146.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio frankfurt pan de barra</span><span class="p">3,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/147.jpg" data-n="Frankfurt perrito caliente" data-p="2,50 €" aria-label="Ver foto: Frankfurt perrito caliente"><img src="img/t/147.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt perrito caliente</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/145.jpg" data-n="Frankfurt pan de barra" data-p="5,00 €" aria-label="Ver foto: Frankfurt pan de barra"><img src="img/t/145.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt pan de barra</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="28" data-n="Frankfurt pan de barra" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/146.jpg" data-n="Medio frankfurt pan de barra" data-p="3,30 €" aria-label="Ver foto: Medio frankfurt pan de barra"><img src="img/t/146.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio frankfurt pan de barra</span><div class="r"><span class="p">3,30 €</span><span class="q" data-id="29" data-n="Medio frankfurt pan de barra" data-c="330"></span></div></li>
+<li><button class="ph" type="button" data-full="img/147.jpg" data-n="Frankfurt perrito caliente" data-p="2,50 €" aria-label="Ver foto: Frankfurt perrito caliente"><img src="img/t/147.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt perrito caliente</span><div class="r"><span class="p">2,50 €</span><span class="q" data-id="30" data-n="Frankfurt perrito caliente" data-c="250"></span></div></li>
 </ul>
 <h3>Fríos</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/129.jpg" data-n="Bocadillo frío (entero)" data-p="4,50 €" aria-label="Ver foto: Bocadillo frío (entero)"><img src="img/t/129.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo frío (entero)</span><span class="p">4,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/130.jpg" data-n="Medio bocadillo frío" data-p="3,00 €" aria-label="Ver foto: Medio bocadillo frío"><img src="img/t/130.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo frío</span><span class="p">3,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/129.jpg" data-n="Bocadillo frío (entero)" data-p="4,50 €" aria-label="Ver foto: Bocadillo frío (entero)"><img src="img/t/129.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo frío (entero)</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="31" data-n="Bocadillo frío (entero)" data-c="450"></span></div></li>
+<li><button class="ph" type="button" data-full="img/130.jpg" data-n="Medio bocadillo frío" data-p="3,00 €" aria-label="Ver foto: Medio bocadillo frío"><img src="img/t/130.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo frío</span><div class="r"><span class="p">3,00 €</span><span class="q" data-id="32" data-n="Medio bocadillo frío" data-c="300"></span></div></li>
 </ul>
 </details>
 <details id="tapas-y-platos"><summary><h2>Tapas y platos</h2><span class="cnt">25</span></summary>
 <h3>Arroces y fideos</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/165.jpg" data-n="Arroz tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con gamba"><img src="img/t/165.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con gamba</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/166.jpg" data-n="Arroz tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con pollo"><img src="img/t/166.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con pollo</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/167.jpg" data-n="Arroz tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Arroz tres delicias con marisco"><img src="img/t/167.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con marisco</span><span class="p">6,80 €</span></li>
-<li><button class="ph" type="button" data-full="img/168.jpg" data-n="Fideos tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con gamba"><img src="img/t/168.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con gamba</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/169.jpg" data-n="Fideos tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con pollo"><img src="img/t/169.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con pollo</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/170.jpg" data-n="Fideos tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Fideos tres delicias con marisco"><img src="img/t/170.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con marisco</span><span class="p">6,80 €</span></li>
-<li><button class="ph" type="button" data-full="img/171.jpg" data-n="Sopa de ramen con gamba" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con gamba"><img src="img/t/171.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con gamba</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/172.jpg" data-n="Sopa de ramen con pollo" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con pollo"><img src="img/t/172.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con pollo</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/173.jpg" data-n="Sopa de ramen con marisco" data-p="6,80 €" aria-label="Ver foto: Sopa de ramen con marisco"><img src="img/t/173.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con marisco</span><span class="p">6,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/165.jpg" data-n="Arroz tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con gamba"><img src="img/t/165.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con gamba</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="33" data-n="Arroz tres delicias con gamba" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/166.jpg" data-n="Arroz tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con pollo"><img src="img/t/166.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con pollo</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="34" data-n="Arroz tres delicias con pollo" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/167.jpg" data-n="Arroz tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Arroz tres delicias con marisco"><img src="img/t/167.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con marisco</span><div class="r"><span class="p">6,80 €</span><span class="q" data-id="35" data-n="Arroz tres delicias con marisco" data-c="680"></span></div></li>
+<li><button class="ph" type="button" data-full="img/168.jpg" data-n="Fideos tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con gamba"><img src="img/t/168.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con gamba</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="36" data-n="Fideos tres delicias con gamba" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/169.jpg" data-n="Fideos tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con pollo"><img src="img/t/169.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con pollo</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="37" data-n="Fideos tres delicias con pollo" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/170.jpg" data-n="Fideos tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Fideos tres delicias con marisco"><img src="img/t/170.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con marisco</span><div class="r"><span class="p">6,80 €</span><span class="q" data-id="38" data-n="Fideos tres delicias con marisco" data-c="680"></span></div></li>
+<li><button class="ph" type="button" data-full="img/171.jpg" data-n="Sopa de ramen con gamba" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con gamba"><img src="img/t/171.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con gamba</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="39" data-n="Sopa de ramen con gamba" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/172.jpg" data-n="Sopa de ramen con pollo" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con pollo"><img src="img/t/172.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con pollo</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="40" data-n="Sopa de ramen con pollo" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/173.jpg" data-n="Sopa de ramen con marisco" data-p="6,80 €" aria-label="Ver foto: Sopa de ramen con marisco"><img src="img/t/173.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con marisco</span><div class="r"><span class="p">6,80 €</span><span class="q" data-id="41" data-n="Sopa de ramen con marisco" data-c="680"></span></div></li>
 </ul>
 <h3>Platos combinados</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/159.jpg" data-n="Combinado de lomo" data-p="7,30 €" aria-label="Ver foto: Combinado de lomo"><img src="img/t/159.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de lomo</span><span class="p">7,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/160.jpg" data-n="Combinado de pechuga de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de pechuga de pollo"><img src="img/t/160.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de pechuga de pollo</span><span class="p">7,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/161.jpg" data-n="Combinado de alitas de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de alitas de pollo"><img src="img/t/161.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de alitas de pollo</span><span class="p">7,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/162.jpg" data-n="Combinado de frankfurt" data-p="7,30 €" aria-label="Ver foto: Combinado de frankfurt"><img src="img/t/162.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de frankfurt</span><span class="p">7,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/163.jpg" data-n="Combinado de bacon" data-p="7,30 €" aria-label="Ver foto: Combinado de bacon"><img src="img/t/163.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de bacon</span><span class="p">7,30 €</span></li>
-<li><button class="ph" type="button" data-full="img/164.jpg" data-n="Combinado de calamares" data-p="8,35 €" aria-label="Ver foto: Combinado de calamares"><img src="img/t/164.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de calamares</span><span class="p">8,35 €</span></li>
+<li><button class="ph" type="button" data-full="img/159.jpg" data-n="Combinado de lomo" data-p="7,30 €" aria-label="Ver foto: Combinado de lomo"><img src="img/t/159.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de lomo</span><div class="r"><span class="p">7,30 €</span><span class="q" data-id="42" data-n="Combinado de lomo" data-c="730"></span></div></li>
+<li><button class="ph" type="button" data-full="img/160.jpg" data-n="Combinado de pechuga de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de pechuga de pollo"><img src="img/t/160.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de pechuga de pollo</span><div class="r"><span class="p">7,30 €</span><span class="q" data-id="43" data-n="Combinado de pechuga de pollo" data-c="730"></span></div></li>
+<li><button class="ph" type="button" data-full="img/161.jpg" data-n="Combinado de alitas de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de alitas de pollo"><img src="img/t/161.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de alitas de pollo</span><div class="r"><span class="p">7,30 €</span><span class="q" data-id="44" data-n="Combinado de alitas de pollo" data-c="730"></span></div></li>
+<li><button class="ph" type="button" data-full="img/162.jpg" data-n="Combinado de frankfurt" data-p="7,30 €" aria-label="Ver foto: Combinado de frankfurt"><img src="img/t/162.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de frankfurt</span><div class="r"><span class="p">7,30 €</span><span class="q" data-id="45" data-n="Combinado de frankfurt" data-c="730"></span></div></li>
+<li><button class="ph" type="button" data-full="img/163.jpg" data-n="Combinado de bacon" data-p="7,30 €" aria-label="Ver foto: Combinado de bacon"><img src="img/t/163.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de bacon</span><div class="r"><span class="p">7,30 €</span><span class="q" data-id="46" data-n="Combinado de bacon" data-c="730"></span></div></li>
+<li><button class="ph" type="button" data-full="img/164.jpg" data-n="Combinado de calamares" data-p="8,35 €" aria-label="Ver foto: Combinado de calamares"><img src="img/t/164.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de calamares</span><div class="r"><span class="p">8,35 €</span><span class="q" data-id="47" data-n="Combinado de calamares" data-c="835"></span></div></li>
 </ul>
 <h3>Tapas</h3>
 <ul>
-<li><button class="ph" type="button" data-full="img/149.jpg" data-n="Chocos" data-p="7,95 €" aria-label="Ver foto: Chocos"><img src="img/t/149.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chocos</span><span class="p">7,95 €</span></li>
-<li><button class="ph" type="button" data-full="img/150.jpg" data-n="Bravas" data-p="5,00 €" aria-label="Ver foto: Bravas"><img src="img/t/150.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bravas</span><span class="p">5,00 €</span></li>
-<li><button class="ph" type="button" data-full="img/151.jpg" data-n="Patata frita" data-p="4,50 €" aria-label="Ver foto: Patata frita"><img src="img/t/151.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Patata frita</span><span class="p">4,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/152.jpg" data-n="Alitas de pollo (8 unidades)" data-p="6,50 €" aria-label="Ver foto: Alitas de pollo (8 unidades)"><img src="img/t/152.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Alitas de pollo (8 unidades)</span><span class="p">6,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/153.jpg" data-n="Jamón" data-p="5,50 €" aria-label="Ver foto: Jamón"><img src="img/t/153.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Jamón</span><span class="p">5,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/154.jpg" data-n="Lata de oliva" data-p="2,50 €" aria-label="Ver foto: Lata de oliva"><img src="img/t/154.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Lata de oliva</span><span class="p">2,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/155.jpg" data-n="Gyozas (8 unidades)" data-p="5,50 €" aria-label="Ver foto: Gyozas (8 unidades)"><img src="img/t/155.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Gyozas (8 unidades)</span><span class="p">5,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/156.jpg" data-n="Rollitos de primavera (12 unidades)" data-p="5,50 €" aria-label="Ver foto: Rollitos de primavera (12 unidades)"><img src="img/t/156.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rollitos de primavera (12 unidades)</span><span class="p">5,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/157.jpg" data-n="Pinchos" data-p="5,50 €" aria-label="Ver foto: Pinchos"><img src="img/t/157.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Pinchos</span><span class="p">5,50 €</span></li>
-<li><button class="ph" type="button" data-full="img/158.jpg" data-n="Rejos" data-p="7,95 €" aria-label="Ver foto: Rejos"><img src="img/t/158.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rejos</span><span class="p">7,95 €</span></li>
+<li><button class="ph" type="button" data-full="img/149.jpg" data-n="Chocos" data-p="7,95 €" aria-label="Ver foto: Chocos"><img src="img/t/149.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chocos</span><div class="r"><span class="p">7,95 €</span><span class="q" data-id="48" data-n="Chocos" data-c="795"></span></div></li>
+<li><button class="ph" type="button" data-full="img/150.jpg" data-n="Bravas" data-p="5,00 €" aria-label="Ver foto: Bravas"><img src="img/t/150.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bravas</span><div class="r"><span class="p">5,00 €</span><span class="q" data-id="49" data-n="Bravas" data-c="500"></span></div></li>
+<li><button class="ph" type="button" data-full="img/151.jpg" data-n="Patata frita" data-p="4,50 €" aria-label="Ver foto: Patata frita"><img src="img/t/151.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Patata frita</span><div class="r"><span class="p">4,50 €</span><span class="q" data-id="50" data-n="Patata frita" data-c="450"></span></div></li>
+<li><button class="ph" type="button" data-full="img/152.jpg" data-n="Alitas de pollo (8 unidades)" data-p="6,50 €" aria-label="Ver foto: Alitas de pollo (8 unidades)"><img src="img/t/152.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Alitas de pollo (8 unidades)</span><div class="r"><span class="p">6,50 €</span><span class="q" data-id="51" data-n="Alitas de pollo (8 unidades)" data-c="650"></span></div></li>
+<li><button class="ph" type="button" data-full="img/153.jpg" data-n="Jamón" data-p="5,50 €" aria-label="Ver foto: Jamón"><img src="img/t/153.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Jamón</span><div class="r"><span class="p">5,50 €</span><span class="q" data-id="52" data-n="Jamón" data-c="550"></span></div></li>
+<li><button class="ph" type="button" data-full="img/154.jpg" data-n="Lata de oliva" data-p="2,50 €" aria-label="Ver foto: Lata de oliva"><img src="img/t/154.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Lata de oliva</span><div class="r"><span class="p">2,50 €</span><span class="q" data-id="53" data-n="Lata de oliva" data-c="250"></span></div></li>
+<li><button class="ph" type="button" data-full="img/155.jpg" data-n="Gyozas (8 unidades)" data-p="5,50 €" aria-label="Ver foto: Gyozas (8 unidades)"><img src="img/t/155.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Gyozas (8 unidades)</span><div class="r"><span class="p">5,50 €</span><span class="q" data-id="54" data-n="Gyozas (8 unidades)" data-c="550"></span></div></li>
+<li><button class="ph" type="button" data-full="img/156.jpg" data-n="Rollitos de primavera (12 unidades)" data-p="5,50 €" aria-label="Ver foto: Rollitos de primavera (12 unidades)"><img src="img/t/156.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rollitos de primavera (12 unidades)</span><div class="r"><span class="p">5,50 €</span><span class="q" data-id="55" data-n="Rollitos de primavera (12 unidades)" data-c="550"></span></div></li>
+<li><button class="ph" type="button" data-full="img/157.jpg" data-n="Pinchos" data-p="5,50 €" aria-label="Ver foto: Pinchos"><img src="img/t/157.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Pinchos</span><div class="r"><span class="p">5,50 €</span><span class="q" data-id="56" data-n="Pinchos" data-c="550"></span></div></li>
+<li><button class="ph" type="button" data-full="img/158.jpg" data-n="Rejos" data-p="7,95 €" aria-label="Ver foto: Rejos"><img src="img/t/158.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rejos</span><div class="r"><span class="p">7,95 €</span><span class="q" data-id="57" data-n="Rejos" data-c="795"></span></div></li>
 </ul>
 </details>
 </main>
 <footer><p>Si tienes alergia o intolerancia, avisa al personal antes de pedir.</p><p>Toca una foto para verla más grande.</p></footer>
+<div id="bar"><button type="button" id="seeorder"></button></div>
+<dialog id="od" aria-label="Tu pedido">
+  <div class="sheet">
+    <button class="x" type="button" aria-label="Cerrar" id="odx" style="position:absolute;top:14px;right:14px;">×</button>
+    <h3>Tu pedido</h3>
+    <ul class="ol" id="ol"></ul>
+    <div class="tot"><span>Total</span><span id="tot"></span></div>
+    <label for="who">Mesa o nombre</label>
+    <input id="who" type="text" maxlength="30" autocomplete="off" placeholder="Ej. mesa 5">
+    <button class="go" type="button" id="wa">Enviar al bar por WhatsApp</button>
+    <button class="go alt" type="button" id="cp">Copiar pedido</button>
+    <p class="note">Esto es un aviso para el personal: el pedido no está confirmado hasta que te lo confirmen en el bar.</p>
+  </div>
+</dialog>
 <dialog id="lb" aria-label="Foto del producto">
   <button class="x" type="button" aria-label="Cerrar">×</button>
   <img alt="">
@@ -236,6 +296,71 @@ dialog .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right:
       all.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
+  var WA = '34653636198';
+  var qty = {}, info = {};
+  var bar = document.getElementById('bar'), seeBtn = document.getElementById('seeorder');
+  var od = document.getElementById('od'), ol = document.getElementById('ol');
+  function eur(c) { return (Math.floor(c / 100) + ',' + ('0' + (c % 100)).slice(-2) + ' €'); }
+  [].forEach.call(document.querySelectorAll('.q'), function (el) {
+    info[el.getAttribute('data-id')] = { n: el.getAttribute('data-n'), c: +el.getAttribute('data-c') };
+  });
+  function ctl(id, n) {
+    return n > 0
+      ? '<button type="button" data-d="-1" data-id="' + id + '" aria-label="Quitar uno">−</button><b>' + n +
+        '</b><button type="button" data-d="1" data-id="' + id + '" aria-label="Añadir uno">+</button>'
+      : '<button type="button" data-d="1" data-id="' + id + '" aria-label="Añadir">+</button>';
+  }
+  function render() {
+    var cnt = 0, tot = 0;
+    [].forEach.call(document.querySelectorAll('main .q'), function (el) {
+      el.innerHTML = ctl(el.getAttribute('data-id'), qty[el.getAttribute('data-id')] || 0);
+    });
+    ol.innerHTML = '';
+    Object.keys(qty).forEach(function (id) {
+      var n = qty[id]; if (!n) return;
+      cnt += n; tot += n * info[id].c;
+      var li = document.createElement('li');
+      var nm = document.createElement('span'); nm.className = 'n'; nm.textContent = info[id].n;
+      var rr = document.createElement('div'); rr.className = 'rr';
+      var sp = document.createElement('span'); sp.className = 's'; sp.textContent = eur(n * info[id].c);
+      var q = document.createElement('span'); q.className = 'q'; q.innerHTML = ctl(id, n);
+      rr.appendChild(sp); rr.appendChild(q); li.appendChild(nm); li.appendChild(rr); ol.appendChild(li);
+    });
+    document.getElementById('tot').textContent = eur(tot);
+    seeBtn.textContent = 'Ver pedido · ' + cnt + (cnt === 1 ? ' producto' : ' productos') + ' · ' + eur(tot);
+    bar.classList.toggle('on', cnt > 0);
+    if (cnt === 0 && od.open) od.close();
+  }
+  function orderText() {
+    var who = document.getElementById('who').value.trim();
+    var t = 'Pedido' + (who ? ' – ' + who : '') + '\n', tot = 0;
+    Object.keys(qty).forEach(function (id) {
+      var n = qty[id]; if (!n) return; tot += n * info[id].c;
+      t += n + ' × ' + info[id].n + '\n';
+    });
+    return t + 'Total: ' + eur(tot);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-d]');
+    if (!b) return;
+    var id = b.getAttribute('data-id');
+    qty[id] = Math.max(0, Math.min(20, (qty[id] || 0) + (+b.getAttribute('data-d'))));
+    render();
+  });
+  seeBtn.addEventListener('click', function () { if (od.showModal) od.showModal(); });
+  document.getElementById('odx').addEventListener('click', function () { od.close(); });
+  od.addEventListener('click', function (e) { if (e.target === od) od.close(); });
+  var wa = document.getElementById('wa');
+  if (wa) wa.addEventListener('click', function () {
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(orderText()), '_blank');
+  });
+  document.getElementById('cp').addEventListener('click', function () {
+    var btn = this, txt = orderText();
+    function ok() { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar pedido'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () {});
+  });
+  render();
+
   var dlg = document.getElementById('lb');
   if (!dlg || !dlg.showModal) return;
   var img = dlg.querySelector('img'), cap = dlg.querySelector('.cap');

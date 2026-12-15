@@ -98,7 +98,9 @@ li.np { grid-template-columns: 1fr auto; padding: 14px 0; }
 }
 .n { font-size: 1.08rem; font-weight: 500; overflow-wrap: anywhere; }
 .p { font-size: 1.12rem; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 18px 36px; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 18px 36px; }
+footer p { margin: 6px 0; }
+footer p:first-child { color: var(--cream); font-weight: 500; }
 
 /* ---- foto grande ---- */
 dialog {
@@ -219,7 +221,7 @@ dialog .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right:
 </ul>
 </details>
 </main>
-<footer>Toca una foto para verla más grande.</footer>
+<footer><p>Si tienes alergia o intolerancia, avisa al personal antes de pedir.</p><p>Toca una foto para verla más grande.</p></footer>
 <dialog id="lb" aria-label="Foto del producto">
   <button class="x" type="button" aria-label="Cerrar">×</button>
   <img alt="">

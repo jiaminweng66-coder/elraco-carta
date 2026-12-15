@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta · El Raco Italia</title>
+<meta name="description" content="Carta y precios de El Raco Italia">
+<style>
+:root {
+  --bg: #fbf7f4; --card: #ffffff; --text: #2a2321; --muted: #7a6e69;
+  --accent: #8b1e23; --line: #e6dcd6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1514; --card: #251e1c; --text: #f1e9e5; --muted: #a99c96; --accent: #e0868a; --line: #3a302d; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.35; -webkit-text-size-adjust: 100%;
+}
+header { text-align: center; padding: 28px 16px 14px; }
+header h1 { margin: 0; font-size: 1.9rem; letter-spacing: .04em; color: var(--accent); }
+header p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+nav {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line); display: flex; gap: 8px; overflow-x: auto;
+  padding: 10px 12px; scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  flex: 0 0 auto; text-decoration: none; color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; padding: 6px 14px; font-size: .95rem; white-space: nowrap;
+}
+main { max-width: 640px; margin: 0 auto; padding: 8px 14px 40px; }
+section {
+  background: var(--card); border-radius: 16px; padding: 6px 16px 12px; margin: 16px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+h2 { margin: 14px 0 6px; font-size: 1.35rem; color: var(--accent); }
+h3 {
+  margin: 16px 0 2px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: baseline; gap: 6px; padding: 7px 0; }
+.n { flex: 0 1 auto; }
+.d { flex: 1 1 12px; border-bottom: 1px dotted var(--muted); min-width: 12px; transform: translateY(-3px); opacity: .6; }
+.p { flex: 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EL RACO ITALIA</h1>
+  <p>Carta · Precios con IVA incluido</p>
+</header>
+<nav>
+<a href="#cafes">Cafés</a>
+<a href="#bebidas">Bebidas</a>
+<a href="#cervezas">Cervezas</a>
+<a href="#vinos">Vinos</a>
+<a href="#copas">Copas</a>
+<a href="#ofertas-desayuno">Ofertas desayuno</a>
+<a href="#bocadillos">Bocadillos</a>
+<a href="#tapas-y-platos">Tapas y platos</a>
+</nav>
+<main>
+<section id="cafes"><h2>Cafés</h2>
+<ul>
+<li><span class="n">Café solo</span><span class="d"></span><span class="p">1,30 €</span></li>
+<li><span class="n">Cortado</span><span class="d"></span><span class="p">1,40 €</span></li>
+<li><span class="n">Café con leche</span><span class="d"></span><span class="p">1,50 €</span></li>
+<li><span class="n">Café americano</span><span class="d"></span><span class="p">1,40 €</span></li>
+<li><span class="n">Cappuccino</span><span class="d"></span><span class="p">1,80 €</span></li>
+</ul>
+<h3>Carajillos</h3>
+<ul>
+<li><span class="n">Carajillo de coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Carajillo de whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Carajillo de Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
+</ul>
+<h3>Extras</h3>
+<ul>
+<li><span class="n">Hielo (solo café)</span><span class="d"></span><span class="p">0,10 €</span></li>
+</ul>
+<h3>Infusiones</h3>
+<ul>
+<li><span class="n">Infusión</span><span class="d"></span><span class="p">1,30 €</span></li>
+<li><span class="n">Infusión Special</span><span class="d"></span><span class="p">1,60 €</span></li>
+</ul>
+<h3>Leche y chocolates</h3>
+<ul>
+<li><span class="n">Colacao</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Vaso de leche</span><span class="d"></span><span class="p">1,30 €</span></li>
+<li><span class="n">Chocolate caliente</span><span class="d"></span><span class="p">2,20 €</span></li>
+</ul>
+<h3>Trifásicos</h3>
+<ul>
+<li><span class="n">Trifásico de coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Trifásico de whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Trifásico de Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
+</ul>
+</section>
+<section id="bebidas"><h2>Bebidas</h2>
+<h3>Aguas</h3>
+<ul>
+<li><span class="n">Agua pequeña</span><span class="d"></span><span class="p">1,30 €</span></li>
+<li><span class="n">Agua grande</span><span class="d"></span><span class="p">2,50 €</span></li>
+</ul>
+<h3>Refrescos</h3>
+<ul>
+<li><span class="n">Refrescos</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Red Bull</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Cacaolat</span><span class="d"></span><span class="p">2,50 €</span></li>
+</ul>
+<h3>Zumos</h3>
+<ul>
+<li><span class="n">Zumo de naranja grande</span><span class="d"></span><span class="p">3,00 €</span></li>
+<li><span class="n">Zumo de naranja pequeño</span><span class="d"></span><span class="p">2,00 €</span></li>
+</ul>
+</section>
+<section id="cervezas"><h2>Cervezas</h2>
+<ul>
+<li><span class="n">Lata Estrella</span><span class="d"></span><span class="p">1,50 €</span></li>
+<li><span class="n">Quinto Estrella</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Mediana Estrella</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Quinto Galicia</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Mediana Galicia</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Mediana Heineken</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Mediana San Miguel</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Mediana Corona</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Mediana Budweiser</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Mediana Desperados</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Mediana Amstel Radler</span><span class="d"></span><span class="p">2,30 €</span></li>
+<li><span class="n">Voll-Damm</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Quinto sin alcohol</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Cerveza sin alcohol</span><span class="d"></span><span class="p">2,30 €</span></li>
+</ul>
+</section>
+<section id="vinos"><h2>Vinos</h2>
+<ul>
+<li><span class="n">Copa vino de la casa</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Copa vino blanco de la casa</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Copa Rioja</span><span class="d"></span><span class="p">2,40 €</span></li>
+<li><span class="n">Copa vino blanco Rioja</span><span class="d"></span><span class="p">2,40 €</span></li>
+<li><span class="n">Vermut de la casa</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Tinto de verano</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Tinto de verano grande</span><span class="d"></span><span class="p">4,50 €</span></li>
+</ul>
+</section>
+<section id="copas"><h2>Copas</h2>
+<h3>Chupitos</h3>
+<ul>
+<li><span class="n">Chupito whisky</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Chupito ron</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Chupito vodka</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Chupito Baileys</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><span class="n">Chupito coñac</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Chupito anís</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Chupito orujo</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><span class="n">Chupito whisky premium</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Chupito ron premium</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Chupito tequila José Cuervo</span><span class="d"></span><span class="p">2,20 €</span></li>
+</ul>
+<h3>Copas</h3>
+<ul>
+<li><span class="n">Copa whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Copa ron</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Copa vodka</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Copa Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Copa coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Copa anís</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Copa orujo</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><span class="n">Copa whisky premium</span><span class="d"></span><span class="p">3,80 €</span></li>
+<li><span class="n">Copa ron premium</span><span class="d"></span><span class="p">3,80 €</span></li>
+<li><span class="n">Copa tequila José Cuervo</span><span class="d"></span><span class="p">2,80 €</span></li>
+</ul>
+<h3>Cubatas</h3>
+<ul>
+<li><span class="n">Cubata de whisky</span><span class="d"></span><span class="p">6,00 €</span></li>
+<li><span class="n">Cubata de ron</span><span class="d"></span><span class="p">6,00 €</span></li>
+<li><span class="n">Cubata de ginebra</span><span class="d"></span><span class="p">6,00 €</span></li>
+<li><span class="n">Cubata de whisky con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
+<li><span class="n">Cubata de ron con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
+<li><span class="n">Cubata de ginebra con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
+<li><span class="n">Cubata de whisky premium</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Cubata de ron premium</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Cubata de ginebra premium</span><span class="d"></span><span class="p">7,00 €</span></li>
+<li><span class="n">Cubata de whisky premium con Red Bull</span><span class="d"></span><span class="p">7,50 €</span></li>
+<li><span class="n">Cubata de ron premium con Red Bull</span><span class="d"></span><span class="p">7,50 €</span></li>
+</ul>
+<h3>Tubos</h3>
+<ul>
+<li><span class="n">Tubo de whisky</span><span class="d"></span><span class="p">3,80 €</span></li>
+<li><span class="n">Tubo de orujo</span><span class="d"></span><span class="p">3,50 €</span></li>
+<li><span class="n">Tubo de anís</span><span class="d"></span><span class="p">3,50 €</span></li>
+</ul>
+</section>
+<section id="ofertas-desayuno"><h2>Ofertas desayuno</h2>
+<ul>
+<li><span class="n">Café + croissant</span><span class="d"></span><span class="p">2,30 €</span></li>
+<li><span class="n">Café + donut de azúcar</span><span class="d"></span><span class="p">2,30 €</span></li>
+<li><span class="n">Café + gofre de chocolate</span><span class="d"></span><span class="p">3,50 €</span></li>
+<li><span class="n">Café + crepe</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><span class="n">Café + crepe de jamón dulce y queso</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><span class="n">Café + mini bocadillo</span><span class="d"></span><span class="p">2,90 €</span></li>
+<li><span class="n">Café + medio bocadillo</span><span class="d"></span><span class="p">3,30 €</span></li>
+<li><span class="n">Café + tostada</span><span class="d"></span><span class="p">2,90 €</span></li>
+<li><span class="n">Café + bikini</span><span class="d"></span><span class="p">3,90 €</span></li>
+<li><span class="n">Refresco + frankfurt</span><span class="d"></span><span class="p">3,90 €</span></li>
+<li><span class="n">Refresco + medio bocadillo</span><span class="d"></span><span class="p">3,90 €</span></li>
+</ul>
+</section>
+<section id="bocadillos"><h2>Bocadillos</h2>
+<h3>Bikinis</h3>
+<ul>
+<li><span class="n">Bikini</span><span class="d"></span><span class="p">3,00 €</span></li>
+<li><span class="n">Bikini de bacon y queso</span><span class="d"></span><span class="p">4,50 €</span></li>
+</ul>
+<h3>Calientes</h3>
+<ul>
+<li><span class="n">Bocadillo de lomo</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Bocadillo de bacon</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Bocadillo de pechuga</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Medio bocadillo de lomo</span><span class="d"></span><span class="p">3,30 €</span></li>
+<li><span class="n">Medio bocadillo de bacon</span><span class="d"></span><span class="p">3,30 €</span></li>
+<li><span class="n">Medio bocadillo de pechuga</span><span class="d"></span><span class="p">3,30 €</span></li>
+<li><span class="n">Bocadillo de tortilla francesa</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><span class="n">Bocadillo de tortilla con atún</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Bocadillo de tortilla con queso</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Vegetal de pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Vegetal de atún</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Serranito</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Bocadillo de lomo, bacon y queso</span><span class="d"></span><span class="p">6,50 €</span></li>
+</ul>
+<h3>Extras</h3>
+<ul>
+<li><span class="n">Queso extra</span><span class="d"></span><span class="p">0,50 €</span></li>
+</ul>
+<h3>Frankfurts</h3>
+<ul>
+<li><span class="n">Frankfurt pan de barra</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Medio frankfurt pan de barra</span><span class="d"></span><span class="p">3,30 €</span></li>
+<li><span class="n">Frankfurt perrito caliente</span><span class="d"></span><span class="p">2,50 €</span></li>
+</ul>
+<h3>Fríos</h3>
+<ul>
+<li><span class="n">Bocadillo frío (entero)</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><span class="n">Medio bocadillo frío</span><span class="d"></span><span class="p">3,00 €</span></li>
+</ul>
+</section>
+<section id="tapas-y-platos"><h2>Tapas y platos</h2>
+<h3>Arroces y fideos</h3>
+<ul>
+<li><span class="n">Arroz tres delicias con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Arroz tres delicias con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Arroz tres delicias con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
+<li><span class="n">Fideos tres delicias con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Fideos tres delicias con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Fideos tres delicias con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
+<li><span class="n">Sopa de ramen con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Sopa de ramen con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Sopa de ramen con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
+</ul>
+<h3>Platos combinados</h3>
+<ul>
+<li><span class="n">Combinado de lomo</span><span class="d"></span><span class="p">7,30 €</span></li>
+<li><span class="n">Combinado de pechuga de pollo</span><span class="d"></span><span class="p">7,30 €</span></li>
+<li><span class="n">Combinado de alitas de pollo</span><span class="d"></span><span class="p">7,30 €</span></li>
+<li><span class="n">Combinado de frankfurt</span><span class="d"></span><span class="p">7,30 €</span></li>
+<li><span class="n">Combinado de bacon</span><span class="d"></span><span class="p">7,30 €</span></li>
+<li><span class="n">Combinado de calamares</span><span class="d"></span><span class="p">8,35 €</span></li>
+</ul>
+<h3>Tapas</h3>
+<ul>
+<li><span class="n">Chocos</span><span class="d"></span><span class="p">7,95 €</span></li>
+<li><span class="n">Bravas</span><span class="d"></span><span class="p">5,00 €</span></li>
+<li><span class="n">Patata frita</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><span class="n">Alitas de pollo (8 unidades)</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><span class="n">Jamón</span><span class="d"></span><span class="p">5,50 €</span></li>
+<li><span class="n">Lata de oliva</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><span class="n">Gyozas (8 unidades)</span><span class="d"></span><span class="p">5,50 €</span></li>
+<li><span class="n">Rollitos de primavera (12 unidades)</span><span class="d"></span><span class="p">5,50 €</span></li>
+<li><span class="n">Pinchos</span><span class="d"></span><span class="p">5,50 €</span></li>
+<li><span class="n">Rejos</span><span class="d"></span><span class="p">7,95 €</span></li>
+</ul>
+</section>
+</main>
+<footer></footer>
+</body>
+</html>

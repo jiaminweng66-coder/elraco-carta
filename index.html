@@ -2,292 +2,408 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#191f2b">
 <title>Carta · El Raco Italia</title>
 <meta name="description" content="Carta y precios de El Raco Italia">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
 <style>
+@font-face { font-family: "Anton"; src: url(fonts/anton.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url(fonts/dmsans.woff) format("woff"); font-weight: 100 1000; font-display: swap; }
 :root {
-  --bg: #fbf7f4; --card: #ffffff; --text: #2a2321; --muted: #7a6e69;
-  --accent: #8b1e23; --line: #e6dcd6;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #1b1514; --card: #251e1c; --text: #f1e9e5; --muted: #a99c96; --accent: #e0868a; --line: #3a302d; }
+  --night: #191f2b;      /* mismo azul que el fondo de las fotos */
+  --line: #2a3243;
+  --cream: #f6f1e4;
+  --muted: #98a2b8;
+  --amber: #ffb547;
+  --red: #ff4655;
+  --green: #2fd27a;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--night); }
 body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.35; -webkit-text-size-adjust: 100%;
+  margin: 0; color: var(--cream); background: var(--night);
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.3; -webkit-text-size-adjust: 100%;
 }
-header { text-align: center; padding: 28px 16px 14px; }
-header h1 { margin: 0; font-size: 1.9rem; letter-spacing: .04em; color: var(--accent); }
-header p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+
+/* ---- rótulo ---- */
+header {
+  padding: max(26px, env(safe-area-inset-top)) 18px 12px; text-align: center;
+  background: radial-gradient(ellipse 80% 70% at 50% 18%, rgba(255,70,85,.20), transparent 70%);
+}
+.sign { display: block; width: min(100%, 520px); height: auto; margin: 0 auto; overflow: visible; }
+.sign path { fill: none; stroke: var(--c); stroke-linejoin: round; stroke-linecap: round; }
+.sign .off path { stroke-width: 5; opacity: .22; }
+.sign .on path {
+  stroke-width: 5;
+  filter: drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 28px var(--c));
+}
+.sign .on { animation: switch-on 1.9s steps(1, end) .25s both; }
+@keyframes switch-on {
+  0%   { opacity: 0; }
+  8%   { opacity: .9; }
+  11%  { opacity: .1; }
+  20%  { opacity: .8; }
+  23%  { opacity: .2; }
+  40%  { opacity: .7; }
+  44%  { opacity: 0; }
+  62%  { opacity: 1; }
+  68%  { opacity: .55; }
+  74%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+header p { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
+
+/* ---- navegación ---- */
 nav {
-  position: sticky; top: 0; z-index: 5; background: var(--bg);
-  border-bottom: 1px solid var(--line); display: flex; gap: 8px; overflow-x: auto;
-  padding: 10px 12px; scrollbar-width: none;
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto;
+  padding: 6px 10px; scrollbar-width: none;
+  background: rgba(25,31,43,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
 nav::-webkit-scrollbar { display: none; }
 nav a {
-  flex: 0 0 auto; text-decoration: none; color: var(--accent); border: 1px solid var(--accent);
-  border-radius: 999px; padding: 6px 14px; font-size: .95rem; white-space: nowrap;
+  flex: 0 0 auto; padding: 10px 12px; color: var(--muted); text-decoration: none; font-weight: 500;
+  font-size: .98rem; white-space: nowrap; border-bottom: 2px solid transparent;
 }
-main { max-width: 640px; margin: 0 auto; padding: 8px 14px 40px; }
-section {
-  background: var(--card); border-radius: 16px; padding: 6px 16px 12px; margin: 16px 0;
-  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+nav a.act { color: var(--cream); border-bottom-color: var(--red); box-shadow: 0 8px 14px -10px var(--red); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+
+/* ---- carta ---- */
+main { max-width: 640px; margin: 0 auto; padding: 8px 18px 56px; }
+section { padding-top: 30px; }
+h2 {
+  margin: 0 0 4px; font: 400 2.5rem/1.05 "Anton", Impact, "Arial Narrow", sans-serif; letter-spacing: .01em;
 }
-h2 { margin: 14px 0 6px; font-size: 1.35rem; color: var(--accent); }
-h3 {
-  margin: 16px 0 2px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
-  color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px;
+h2::after {
+  content: ""; display: block; height: 3px; width: 84px; margin-top: 10px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--green) 0 33.3%, var(--cream) 33.3% 66.6%, var(--red) 66.6%);
 }
+h3 { margin: 22px 0 0; font-size: 1rem; font-weight: 600; color: var(--amber); }
 ul { list-style: none; margin: 0; padding: 0; }
-li { display: flex; align-items: baseline; gap: 6px; padding: 7px 0; }
-.n { flex: 0 1 auto; }
-.d { flex: 1 1 12px; border-bottom: 1px dotted var(--muted); min-width: 12px; transform: translateY(-3px); opacity: .6; }
-.p { flex: 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 32px; }
+li {
+  display: grid; grid-template-columns: 92px 1fr auto; align-items: center; column-gap: 14px;
+  padding: 6px 0; border-bottom: 1px solid var(--line);
+}
+li.np { grid-template-columns: 1fr auto; padding: 14px 0; }
+.ph {
+  all: unset; display: block; width: 92px; height: 92px; cursor: zoom-in; border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ph:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.ph img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 82%, transparent 100%);
+}
+.n { font-size: 1.08rem; font-weight: 500; overflow-wrap: anywhere; }
+.p { font-size: 1.12rem; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 18px 36px; }
+
+/* ---- foto grande ---- */
+dialog {
+  border: 0; padding: 0; background: transparent; color: var(--cream); max-width: 100vw; max-height: 100dvh;
+  width: 100%; height: 100%; margin: 0;
+}
+dialog::backdrop { background: rgba(10,13,20,.86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+dialog img { width: min(86vw, 62dvh, 460px); aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+dialog .cap { font-size: 1.3rem; font-weight: 600; text-align: center; padding: 0 20px; }
+dialog .cap b { display: block; margin-top: 4px; color: var(--amber); font-size: 1.2rem; }
+dialog .x { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid var(--line); background: rgba(25,31,43,.8); color: var(--cream); font-size: 1.4rem; cursor: pointer; }
+
+@media (min-width: 560px) {
+  h2 { font-size: 3rem; }
+  li { grid-template-columns: 108px 1fr auto; }
+  .ph { width: 108px; height: 108px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sign .on { animation: none; }
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>EL RACO ITALIA</h1>
+  <svg class="sign" viewBox="0 0 1000 520" role="img" aria-label="El Raco Italia"><g class="off"><path d="M11.1 0.0V-251.3H111.7V-202.8H62.3V-153.8H109.7V-106.5H62.3V-49.0H115.0V0.0Z M140.3 0.0V-251.3H190.6V-42.8H242.2V0.0Z M342.6 0.0V-251.3H419.7Q439.0 -251.3 448.9 -242.5Q458.7 -233.8 462.1 -218.0Q465.4 -202.2 465.4 -180.9Q465.4 -160.4 460.2 -148.1Q455.0 -135.8 440.6 -131.1Q452.4 -128.7 457.2 -119.3Q462.0 -110.0 462.0 -95.1V0.0H412.4V-98.4Q412.4 -109.4 407.9 -112.0Q403.5 -114.7 393.5 -114.7V0.0ZM393.7 -158.2H405.9Q416.3 -158.2 416.3 -180.9Q416.3 -195.6 414.0 -200.2Q411.7 -204.8 405.5 -204.8H393.7Z M483.9 0.0 508.2 -251.3H593.4L617.3 0.0H569.7L566.2 -40.6H535.9L532.7 0.0ZM539.5 -80.7H562.3L551.3 -208.5H549.0Z M700.0 2.3Q672.8 2.3 656.1 -14.7Q639.5 -31.7 639.5 -62.3V-178.2Q639.5 -214.8 654.0 -234.2Q668.5 -253.6 701.2 -253.6Q719.0 -253.6 732.9 -247.0Q746.9 -240.5 754.9 -227.4Q762.9 -214.3 762.9 -194.5V-151.1H712.9V-188.2Q712.9 -199.5 710.0 -203.4Q707.2 -207.3 701.2 -207.3Q694.2 -207.3 691.7 -202.3Q689.3 -197.2 689.3 -188.8V-63.0Q689.3 -52.5 692.4 -48.3Q695.5 -44.0 701.2 -44.0Q707.6 -44.0 710.2 -49.3Q712.9 -54.5 712.9 -63.0V-108.2H763.4V-60.7Q763.4 -27.6 746.7 -12.6Q730.0 2.3 700.0 2.3Z M848.9 2.3Q818.8 2.3 802.8 -15.9Q786.9 -34.1 786.9 -68.5V-187.9Q786.9 -220.2 802.7 -236.9Q818.5 -253.6 848.9 -253.6Q879.3 -253.6 895.1 -236.9Q910.9 -220.2 910.9 -187.9V-68.5Q910.9 -34.1 894.9 -15.9Q879.0 2.3 848.9 2.3ZM849.3 -44.0Q860.7 -44.0 860.7 -66.1V-188.8Q860.7 -207.3 849.6 -207.3Q837.0 -207.3 837.0 -188.4V-65.8Q837.0 -54.1 839.9 -49.1Q842.7 -44.0 849.3 -44.0Z" transform="translate(40.0 253.5)" style="--c:#ff4655"/><path d="M5.5 0.0V-155.8H35.6V0.0Z M75.4 0.0V-125.9H56.9V-155.8H125.0V-125.9H106.5V0.0Z M143.4 0.0 158.5 -155.8H211.4L226.1 0.0H196.7L194.4 -25.1H175.7L173.7 0.0ZM177.9 -50.0H192.1L185.2 -129.3H183.8Z M249.7 0.0V-155.8H280.9V-26.6H312.9V0.0Z M334.4 0.0V-155.8H364.5V0.0Z M386.6 0.0 401.7 -155.8H454.5L469.3 0.0H439.8L437.6 -25.1H418.8L416.9 0.0ZM421.0 -50.0H435.2L428.4 -129.3H427.0Z" transform="translate(264.0 449.9)" style="--c:#f6f1e4"/><path d="M46.0 495.9H340.7" style="--c:#2fd27a"/><path d="M352.7 495.9H647.3" style="--c:#f6f1e4"/><path d="M659.3 495.9H954.0" style="--c:#ff4655"/></g><g class="on"><path d="M11.1 0.0V-251.3H111.7V-202.8H62.3V-153.8H109.7V-106.5H62.3V-49.0H115.0V0.0Z M140.3 0.0V-251.3H190.6V-42.8H242.2V0.0Z M342.6 0.0V-251.3H419.7Q439.0 -251.3 448.9 -242.5Q458.7 -233.8 462.1 -218.0Q465.4 -202.2 465.4 -180.9Q465.4 -160.4 460.2 -148.1Q455.0 -135.8 440.6 -131.1Q452.4 -128.7 457.2 -119.3Q462.0 -110.0 462.0 -95.1V0.0H412.4V-98.4Q412.4 -109.4 407.9 -112.0Q403.5 -114.7 393.5 -114.7V0.0ZM393.7 -158.2H405.9Q416.3 -158.2 416.3 -180.9Q416.3 -195.6 414.0 -200.2Q411.7 -204.8 405.5 -204.8H393.7Z M483.9 0.0 508.2 -251.3H593.4L617.3 0.0H569.7L566.2 -40.6H535.9L532.7 0.0ZM539.5 -80.7H562.3L551.3 -208.5H549.0Z M700.0 2.3Q672.8 2.3 656.1 -14.7Q639.5 -31.7 639.5 -62.3V-178.2Q639.5 -214.8 654.0 -234.2Q668.5 -253.6 701.2 -253.6Q719.0 -253.6 732.9 -247.0Q746.9 -240.5 754.9 -227.4Q762.9 -214.3 762.9 -194.5V-151.1H712.9V-188.2Q712.9 -199.5 710.0 -203.4Q707.2 -207.3 701.2 -207.3Q694.2 -207.3 691.7 -202.3Q689.3 -197.2 689.3 -188.8V-63.0Q689.3 -52.5 692.4 -48.3Q695.5 -44.0 701.2 -44.0Q707.6 -44.0 710.2 -49.3Q712.9 -54.5 712.9 -63.0V-108.2H763.4V-60.7Q763.4 -27.6 746.7 -12.6Q730.0 2.3 700.0 2.3Z M848.9 2.3Q818.8 2.3 802.8 -15.9Q786.9 -34.1 786.9 -68.5V-187.9Q786.9 -220.2 802.7 -236.9Q818.5 -253.6 848.9 -253.6Q879.3 -253.6 895.1 -236.9Q910.9 -220.2 910.9 -187.9V-68.5Q910.9 -34.1 894.9 -15.9Q879.0 2.3 848.9 2.3ZM849.3 -44.0Q860.7 -44.0 860.7 -66.1V-188.8Q860.7 -207.3 849.6 -207.3Q837.0 -207.3 837.0 -188.4V-65.8Q837.0 -54.1 839.9 -49.1Q842.7 -44.0 849.3 -44.0Z" transform="translate(40.0 253.5)" style="--c:#ff4655"/><path d="M5.5 0.0V-155.8H35.6V0.0Z M75.4 0.0V-125.9H56.9V-155.8H125.0V-125.9H106.5V0.0Z M143.4 0.0 158.5 -155.8H211.4L226.1 0.0H196.7L194.4 -25.1H175.7L173.7 0.0ZM177.9 -50.0H192.1L185.2 -129.3H183.8Z M249.7 0.0V-155.8H280.9V-26.6H312.9V0.0Z M334.4 0.0V-155.8H364.5V0.0Z M386.6 0.0 401.7 -155.8H454.5L469.3 0.0H439.8L437.6 -25.1H418.8L416.9 0.0ZM421.0 -50.0H435.2L428.4 -129.3H427.0Z" transform="translate(264.0 449.9)" style="--c:#f6f1e4"/><path d="M46.0 495.9H340.7" style="--c:#2fd27a"/><path d="M352.7 495.9H647.3" style="--c:#f6f1e4"/><path d="M659.3 495.9H954.0" style="--c:#ff4655"/></g></svg>
   <p>Carta · Precios con IVA incluido</p>
 </header>
-<nav>
-<a href="#cafes">Cafés</a>
-<a href="#bebidas">Bebidas</a>
-<a href="#cervezas">Cervezas</a>
-<a href="#vinos">Vinos</a>
-<a href="#copas">Copas</a>
-<a href="#ofertas-desayuno">Ofertas desayuno</a>
-<a href="#bocadillos">Bocadillos</a>
-<a href="#tapas-y-platos">Tapas y platos</a>
+<nav aria-label="Categorías">
+<a href="#cafes" data-s="cafes">Cafés</a>
+<a href="#bebidas" data-s="bebidas">Bebidas</a>
+<a href="#cervezas" data-s="cervezas">Cervezas</a>
+<a href="#vinos" data-s="vinos">Vinos</a>
+<a href="#copas" data-s="copas">Copas</a>
+<a href="#ofertas-desayuno" data-s="ofertas-desayuno">Ofertas desayuno</a>
+<a href="#bocadillos" data-s="bocadillos">Bocadillos</a>
+<a href="#tapas-y-platos" data-s="tapas-y-platos">Tapas y platos</a>
 </nav>
 <main>
 <section id="cafes"><h2>Cafés</h2>
 <ul>
-<li><span class="n">Café solo</span><span class="d"></span><span class="p">1,30 €</span></li>
-<li><span class="n">Cortado</span><span class="d"></span><span class="p">1,40 €</span></li>
-<li><span class="n">Café con leche</span><span class="d"></span><span class="p">1,50 €</span></li>
-<li><span class="n">Café americano</span><span class="d"></span><span class="p">1,40 €</span></li>
-<li><span class="n">Cappuccino</span><span class="d"></span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/1.jpg" data-n="Café solo" data-p="1,30 €" aria-label="Ver foto: Café solo"><img src="img/t/1.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café solo</span><span class="p">1,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/3.jpg" data-n="Cortado" data-p="1,40 €" aria-label="Ver foto: Cortado"><img src="img/t/3.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cortado</span><span class="p">1,40 €</span></li>
+<li><button class="ph" type="button" data-full="img/2.jpg" data-n="Café con leche" data-p="1,50 €" aria-label="Ver foto: Café con leche"><img src="img/t/2.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café con leche</span><span class="p">1,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/46.jpg" data-n="Café americano" data-p="1,40 €" aria-label="Ver foto: Café americano"><img src="img/t/46.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café americano</span><span class="p">1,40 €</span></li>
+<li><button class="ph" type="button" data-full="img/47.jpg" data-n="Cappuccino" data-p="1,80 €" aria-label="Ver foto: Cappuccino"><img src="img/t/47.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cappuccino</span><span class="p">1,80 €</span></li>
 </ul>
 <h3>Carajillos</h3>
 <ul>
-<li><span class="n">Carajillo de coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Carajillo de whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Carajillo de Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/51.jpg" data-n="Carajillo de coñac" data-p="2,20 €" aria-label="Ver foto: Carajillo de coñac"><img src="img/t/51.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Carajillo de coñac</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/52.jpg" data-n="Carajillo de whisky" data-p="2,50 €" aria-label="Ver foto: Carajillo de whisky"><img src="img/t/52.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Carajillo de whisky</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/53.jpg" data-n="Carajillo de Baileys" data-p="2,50 €" aria-label="Ver foto: Carajillo de Baileys"><img src="img/t/53.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Carajillo de Baileys</span><span class="p">2,50 €</span></li>
 </ul>
 <h3>Extras</h3>
 <ul>
-<li><span class="n">Hielo (solo café)</span><span class="d"></span><span class="p">0,10 €</span></li>
+<li><button class="ph" type="button" data-full="img/57.jpg" data-n="Hielo (solo café)" data-p="0,10 €" aria-label="Ver foto: Hielo (solo café)"><img src="img/t/57.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Hielo (solo café)</span><span class="p">0,10 €</span></li>
 </ul>
 <h3>Infusiones</h3>
 <ul>
-<li><span class="n">Infusión</span><span class="d"></span><span class="p">1,30 €</span></li>
-<li><span class="n">Infusión Special</span><span class="d"></span><span class="p">1,60 €</span></li>
+<li><button class="ph" type="button" data-full="img/5.jpg" data-n="Infusión" data-p="1,30 €" aria-label="Ver foto: Infusión"><img src="img/t/5.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Infusión</span><span class="p">1,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/48.jpg" data-n="Infusión Special" data-p="1,60 €" aria-label="Ver foto: Infusión Special"><img src="img/t/48.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Infusión Special</span><span class="p">1,60 €</span></li>
 </ul>
 <h3>Leche y chocolates</h3>
 <ul>
-<li><span class="n">Colacao</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Vaso de leche</span><span class="d"></span><span class="p">1,30 €</span></li>
-<li><span class="n">Chocolate caliente</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/6.jpg" data-n="Colacao" data-p="2,20 €" aria-label="Ver foto: Colacao"><img src="img/t/6.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Colacao</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/49.jpg" data-n="Vaso de leche" data-p="1,30 €" aria-label="Ver foto: Vaso de leche"><img src="img/t/49.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vaso de leche</span><span class="p">1,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/50.jpg" data-n="Chocolate caliente" data-p="2,20 €" aria-label="Ver foto: Chocolate caliente"><img src="img/t/50.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chocolate caliente</span><span class="p">2,20 €</span></li>
 </ul>
 <h3>Trifásicos</h3>
 <ul>
-<li><span class="n">Trifásico de coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Trifásico de whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Trifásico de Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/54.jpg" data-n="Trifásico de coñac" data-p="2,20 €" aria-label="Ver foto: Trifásico de coñac"><img src="img/t/54.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Trifásico de coñac</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/55.jpg" data-n="Trifásico de whisky" data-p="2,50 €" aria-label="Ver foto: Trifásico de whisky"><img src="img/t/55.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Trifásico de whisky</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/56.jpg" data-n="Trifásico de Baileys" data-p="2,50 €" aria-label="Ver foto: Trifásico de Baileys"><img src="img/t/56.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Trifásico de Baileys</span><span class="p">2,50 €</span></li>
 </ul>
 </section>
 <section id="bebidas"><h2>Bebidas</h2>
 <h3>Aguas</h3>
 <ul>
-<li><span class="n">Agua pequeña</span><span class="d"></span><span class="p">1,30 €</span></li>
-<li><span class="n">Agua grande</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/61.jpg" data-n="Agua pequeña" data-p="1,30 €" aria-label="Ver foto: Agua pequeña"><img src="img/t/61.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Agua pequeña</span><span class="p">1,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/62.jpg" data-n="Agua grande" data-p="2,50 €" aria-label="Ver foto: Agua grande"><img src="img/t/62.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Agua grande</span><span class="p">2,50 €</span></li>
 </ul>
 <h3>Refrescos</h3>
 <ul>
-<li><span class="n">Refrescos</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Red Bull</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Cacaolat</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/58.jpg" data-n="Refrescos" data-p="2,20 €" aria-label="Ver foto: Refrescos"><img src="img/t/58.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refrescos</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/59.jpg" data-n="Red Bull" data-p="2,50 €" aria-label="Ver foto: Red Bull"><img src="img/t/59.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Red Bull</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/60.jpg" data-n="Cacaolat" data-p="2,50 €" aria-label="Ver foto: Cacaolat"><img src="img/t/60.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cacaolat</span><span class="p">2,50 €</span></li>
 </ul>
 <h3>Zumos</h3>
 <ul>
-<li><span class="n">Zumo de naranja grande</span><span class="d"></span><span class="p">3,00 €</span></li>
-<li><span class="n">Zumo de naranja pequeño</span><span class="d"></span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/63.jpg" data-n="Zumo de naranja grande" data-p="3,00 €" aria-label="Ver foto: Zumo de naranja grande"><img src="img/t/63.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Zumo de naranja grande</span><span class="p">3,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/64.jpg" data-n="Zumo de naranja pequeño" data-p="2,00 €" aria-label="Ver foto: Zumo de naranja pequeño"><img src="img/t/64.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Zumo de naranja pequeño</span><span class="p">2,00 €</span></li>
 </ul>
 </section>
 <section id="cervezas"><h2>Cervezas</h2>
 <ul>
-<li><span class="n">Lata Estrella</span><span class="d"></span><span class="p">1,50 €</span></li>
-<li><span class="n">Quinto Estrella</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Mediana Estrella</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Quinto Galicia</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Mediana Galicia</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Mediana Heineken</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Mediana San Miguel</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Mediana Corona</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Mediana Budweiser</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Mediana Desperados</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Mediana Amstel Radler</span><span class="d"></span><span class="p">2,30 €</span></li>
-<li><span class="n">Voll-Damm</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Quinto sin alcohol</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Cerveza sin alcohol</span><span class="d"></span><span class="p">2,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/65.jpg" data-n="Lata Estrella" data-p="1,50 €" aria-label="Ver foto: Lata Estrella"><img src="img/t/65.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Lata Estrella</span><span class="p">1,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/66.jpg" data-n="Quinto Estrella" data-p="1,80 €" aria-label="Ver foto: Quinto Estrella"><img src="img/t/66.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Quinto Estrella</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/67.jpg" data-n="Mediana Estrella" data-p="2,20 €" aria-label="Ver foto: Mediana Estrella"><img src="img/t/67.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Estrella</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/68.jpg" data-n="Quinto Galicia" data-p="1,80 €" aria-label="Ver foto: Quinto Galicia"><img src="img/t/68.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Quinto Galicia</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/69.jpg" data-n="Mediana Galicia" data-p="2,20 €" aria-label="Ver foto: Mediana Galicia"><img src="img/t/69.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Galicia</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/70.jpg" data-n="Mediana Heineken" data-p="2,20 €" aria-label="Ver foto: Mediana Heineken"><img src="img/t/70.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Heineken</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/71.jpg" data-n="Mediana San Miguel" data-p="1,80 €" aria-label="Ver foto: Mediana San Miguel"><img src="img/t/71.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana San Miguel</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/72.jpg" data-n="Mediana Corona" data-p="2,50 €" aria-label="Ver foto: Mediana Corona"><img src="img/t/72.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Corona</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/73.jpg" data-n="Mediana Budweiser" data-p="2,50 €" aria-label="Ver foto: Mediana Budweiser"><img src="img/t/73.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Budweiser</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/74.jpg" data-n="Mediana Desperados" data-p="2,50 €" aria-label="Ver foto: Mediana Desperados"><img src="img/t/74.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Desperados</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/75.jpg" data-n="Mediana Amstel Radler" data-p="2,30 €" aria-label="Ver foto: Mediana Amstel Radler"><img src="img/t/75.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Mediana Amstel Radler</span><span class="p">2,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/76.jpg" data-n="Voll-Damm" data-p="2,50 €" aria-label="Ver foto: Voll-Damm"><img src="img/t/76.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Voll-Damm</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/77.jpg" data-n="Quinto sin alcohol" data-p="1,80 €" aria-label="Ver foto: Quinto sin alcohol"><img src="img/t/77.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Quinto sin alcohol</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/15.jpg" data-n="Cerveza sin alcohol" data-p="2,30 €" aria-label="Ver foto: Cerveza sin alcohol"><img src="img/t/15.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cerveza sin alcohol</span><span class="p">2,30 €</span></li>
 </ul>
 </section>
 <section id="vinos"><h2>Vinos</h2>
 <ul>
-<li><span class="n">Copa vino de la casa</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Copa vino blanco de la casa</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Copa Rioja</span><span class="d"></span><span class="p">2,40 €</span></li>
-<li><span class="n">Copa vino blanco Rioja</span><span class="d"></span><span class="p">2,40 €</span></li>
-<li><span class="n">Vermut de la casa</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Tinto de verano</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Tinto de verano grande</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/78.jpg" data-n="Copa vino de la casa" data-p="2,00 €" aria-label="Ver foto: Copa vino de la casa"><img src="img/t/78.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa vino de la casa</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/79.jpg" data-n="Copa vino blanco de la casa" data-p="2,00 €" aria-label="Ver foto: Copa vino blanco de la casa"><img src="img/t/79.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa vino blanco de la casa</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/80.jpg" data-n="Copa Rioja" data-p="2,40 €" aria-label="Ver foto: Copa Rioja"><img src="img/t/80.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa Rioja</span><span class="p">2,40 €</span></li>
+<li><button class="ph" type="button" data-full="img/81.jpg" data-n="Copa vino blanco Rioja" data-p="2,40 €" aria-label="Ver foto: Copa vino blanco Rioja"><img src="img/t/81.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa vino blanco Rioja</span><span class="p">2,40 €</span></li>
+<li><button class="ph" type="button" data-full="img/82.jpg" data-n="Vermut de la casa" data-p="2,50 €" aria-label="Ver foto: Vermut de la casa"><img src="img/t/82.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vermut de la casa</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/20.jpg" data-n="Tinto de verano" data-p="2,50 €" aria-label="Ver foto: Tinto de verano"><img src="img/t/20.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Tinto de verano</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/83.jpg" data-n="Tinto de verano grande" data-p="4,50 €" aria-label="Ver foto: Tinto de verano grande"><img src="img/t/83.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Tinto de verano grande</span><span class="p">4,50 €</span></li>
 </ul>
 </section>
 <section id="copas"><h2>Copas</h2>
 <h3>Chupitos</h3>
 <ul>
-<li><span class="n">Chupito whisky</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Chupito ron</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Chupito vodka</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Chupito Baileys</span><span class="d"></span><span class="p">2,00 €</span></li>
-<li><span class="n">Chupito coñac</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Chupito anís</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Chupito orujo</span><span class="d"></span><span class="p">1,80 €</span></li>
-<li><span class="n">Chupito whisky premium</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Chupito ron premium</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Chupito tequila José Cuervo</span><span class="d"></span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/84.jpg" data-n="Chupito whisky" data-p="2,00 €" aria-label="Ver foto: Chupito whisky"><img src="img/t/84.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito whisky</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/85.jpg" data-n="Chupito ron" data-p="2,00 €" aria-label="Ver foto: Chupito ron"><img src="img/t/85.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito ron</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/86.jpg" data-n="Chupito vodka" data-p="2,00 €" aria-label="Ver foto: Chupito vodka"><img src="img/t/86.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito vodka</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/87.jpg" data-n="Chupito Baileys" data-p="2,00 €" aria-label="Ver foto: Chupito Baileys"><img src="img/t/87.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito Baileys</span><span class="p">2,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/88.jpg" data-n="Chupito coñac" data-p="1,80 €" aria-label="Ver foto: Chupito coñac"><img src="img/t/88.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito coñac</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/89.jpg" data-n="Chupito anís" data-p="1,80 €" aria-label="Ver foto: Chupito anís"><img src="img/t/89.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito anís</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/90.jpg" data-n="Chupito orujo" data-p="1,80 €" aria-label="Ver foto: Chupito orujo"><img src="img/t/90.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito orujo</span><span class="p">1,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/91.jpg" data-n="Chupito whisky premium" data-p="2,50 €" aria-label="Ver foto: Chupito whisky premium"><img src="img/t/91.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito whisky premium</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/92.jpg" data-n="Chupito ron premium" data-p="2,50 €" aria-label="Ver foto: Chupito ron premium"><img src="img/t/92.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito ron premium</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/93.jpg" data-n="Chupito tequila José Cuervo" data-p="2,20 €" aria-label="Ver foto: Chupito tequila José Cuervo"><img src="img/t/93.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chupito tequila José Cuervo</span><span class="p">2,20 €</span></li>
 </ul>
 <h3>Copas</h3>
 <ul>
-<li><span class="n">Copa whisky</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Copa ron</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Copa vodka</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Copa Baileys</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Copa coñac</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Copa anís</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Copa orujo</span><span class="d"></span><span class="p">2,20 €</span></li>
-<li><span class="n">Copa whisky premium</span><span class="d"></span><span class="p">3,80 €</span></li>
-<li><span class="n">Copa ron premium</span><span class="d"></span><span class="p">3,80 €</span></li>
-<li><span class="n">Copa tequila José Cuervo</span><span class="d"></span><span class="p">2,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/94.jpg" data-n="Copa whisky" data-p="2,50 €" aria-label="Ver foto: Copa whisky"><img src="img/t/94.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa whisky</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/95.jpg" data-n="Copa ron" data-p="2,50 €" aria-label="Ver foto: Copa ron"><img src="img/t/95.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa ron</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/96.jpg" data-n="Copa vodka" data-p="2,50 €" aria-label="Ver foto: Copa vodka"><img src="img/t/96.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa vodka</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/97.jpg" data-n="Copa Baileys" data-p="2,50 €" aria-label="Ver foto: Copa Baileys"><img src="img/t/97.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa Baileys</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/98.jpg" data-n="Copa coñac" data-p="2,20 €" aria-label="Ver foto: Copa coñac"><img src="img/t/98.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa coñac</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/99.jpg" data-n="Copa anís" data-p="2,20 €" aria-label="Ver foto: Copa anís"><img src="img/t/99.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa anís</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/100.jpg" data-n="Copa orujo" data-p="2,20 €" aria-label="Ver foto: Copa orujo"><img src="img/t/100.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa orujo</span><span class="p">2,20 €</span></li>
+<li><button class="ph" type="button" data-full="img/101.jpg" data-n="Copa whisky premium" data-p="3,80 €" aria-label="Ver foto: Copa whisky premium"><img src="img/t/101.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa whisky premium</span><span class="p">3,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/102.jpg" data-n="Copa ron premium" data-p="3,80 €" aria-label="Ver foto: Copa ron premium"><img src="img/t/102.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa ron premium</span><span class="p">3,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/103.jpg" data-n="Copa tequila José Cuervo" data-p="2,80 €" aria-label="Ver foto: Copa tequila José Cuervo"><img src="img/t/103.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Copa tequila José Cuervo</span><span class="p">2,80 €</span></li>
 </ul>
 <h3>Cubatas</h3>
 <ul>
-<li><span class="n">Cubata de whisky</span><span class="d"></span><span class="p">6,00 €</span></li>
-<li><span class="n">Cubata de ron</span><span class="d"></span><span class="p">6,00 €</span></li>
-<li><span class="n">Cubata de ginebra</span><span class="d"></span><span class="p">6,00 €</span></li>
-<li><span class="n">Cubata de whisky con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
-<li><span class="n">Cubata de ron con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
-<li><span class="n">Cubata de ginebra con Red Bull</span><span class="d"></span><span class="p">7,00 €</span></li>
-<li><span class="n">Cubata de whisky premium</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Cubata de ron premium</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Cubata de ginebra premium</span><span class="d"></span><span class="p">7,00 €</span></li>
-<li><span class="n">Cubata de whisky premium con Red Bull</span><span class="d"></span><span class="p">7,50 €</span></li>
-<li><span class="n">Cubata de ron premium con Red Bull</span><span class="d"></span><span class="p">7,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/107.jpg" data-n="Cubata de whisky" data-p="6,00 €" aria-label="Ver foto: Cubata de whisky"><img src="img/t/107.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de whisky</span><span class="p">6,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/108.jpg" data-n="Cubata de ron" data-p="6,00 €" aria-label="Ver foto: Cubata de ron"><img src="img/t/108.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ron</span><span class="p">6,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/109.jpg" data-n="Cubata de ginebra" data-p="6,00 €" aria-label="Ver foto: Cubata de ginebra"><img src="img/t/109.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ginebra</span><span class="p">6,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/110.jpg" data-n="Cubata de whisky con Red Bull" data-p="7,00 €" aria-label="Ver foto: Cubata de whisky con Red Bull"><img src="img/t/110.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de whisky con Red Bull</span><span class="p">7,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/111.jpg" data-n="Cubata de ron con Red Bull" data-p="7,00 €" aria-label="Ver foto: Cubata de ron con Red Bull"><img src="img/t/111.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ron con Red Bull</span><span class="p">7,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/112.jpg" data-n="Cubata de ginebra con Red Bull" data-p="7,00 €" aria-label="Ver foto: Cubata de ginebra con Red Bull"><img src="img/t/112.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ginebra con Red Bull</span><span class="p">7,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/113.jpg" data-n="Cubata de whisky premium" data-p="6,50 €" aria-label="Ver foto: Cubata de whisky premium"><img src="img/t/113.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de whisky premium</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/114.jpg" data-n="Cubata de ron premium" data-p="6,50 €" aria-label="Ver foto: Cubata de ron premium"><img src="img/t/114.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ron premium</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/115.jpg" data-n="Cubata de ginebra premium" data-p="7,00 €" aria-label="Ver foto: Cubata de ginebra premium"><img src="img/t/115.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ginebra premium</span><span class="p">7,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/116.jpg" data-n="Cubata de whisky premium con Red Bull" data-p="7,50 €" aria-label="Ver foto: Cubata de whisky premium con Red Bull"><img src="img/t/116.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de whisky premium con Red Bull</span><span class="p">7,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/117.jpg" data-n="Cubata de ron premium con Red Bull" data-p="7,50 €" aria-label="Ver foto: Cubata de ron premium con Red Bull"><img src="img/t/117.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Cubata de ron premium con Red Bull</span><span class="p">7,50 €</span></li>
 </ul>
 <h3>Tubos</h3>
 <ul>
-<li><span class="n">Tubo de whisky</span><span class="d"></span><span class="p">3,80 €</span></li>
-<li><span class="n">Tubo de orujo</span><span class="d"></span><span class="p">3,50 €</span></li>
-<li><span class="n">Tubo de anís</span><span class="d"></span><span class="p">3,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/104.jpg" data-n="Tubo de whisky" data-p="3,80 €" aria-label="Ver foto: Tubo de whisky"><img src="img/t/104.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Tubo de whisky</span><span class="p">3,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/105.jpg" data-n="Tubo de orujo" data-p="3,50 €" aria-label="Ver foto: Tubo de orujo"><img src="img/t/105.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Tubo de orujo</span><span class="p">3,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/106.jpg" data-n="Tubo de anís" data-p="3,50 €" aria-label="Ver foto: Tubo de anís"><img src="img/t/106.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Tubo de anís</span><span class="p">3,50 €</span></li>
 </ul>
 </section>
 <section id="ofertas-desayuno"><h2>Ofertas desayuno</h2>
 <ul>
-<li><span class="n">Café + croissant</span><span class="d"></span><span class="p">2,30 €</span></li>
-<li><span class="n">Café + donut de azúcar</span><span class="d"></span><span class="p">2,30 €</span></li>
-<li><span class="n">Café + gofre de chocolate</span><span class="d"></span><span class="p">3,50 €</span></li>
-<li><span class="n">Café + crepe</span><span class="d"></span><span class="p">4,50 €</span></li>
-<li><span class="n">Café + crepe de jamón dulce y queso</span><span class="d"></span><span class="p">4,50 €</span></li>
-<li><span class="n">Café + mini bocadillo</span><span class="d"></span><span class="p">2,90 €</span></li>
-<li><span class="n">Café + medio bocadillo</span><span class="d"></span><span class="p">3,30 €</span></li>
-<li><span class="n">Café + tostada</span><span class="d"></span><span class="p">2,90 €</span></li>
-<li><span class="n">Café + bikini</span><span class="d"></span><span class="p">3,90 €</span></li>
-<li><span class="n">Refresco + frankfurt</span><span class="d"></span><span class="p">3,90 €</span></li>
-<li><span class="n">Refresco + medio bocadillo</span><span class="d"></span><span class="p">3,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/118.jpg" data-n="Café + croissant" data-p="2,30 €" aria-label="Ver foto: Café + croissant"><img src="img/t/118.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + croissant</span><span class="p">2,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/119.jpg" data-n="Café + donut de azúcar" data-p="2,30 €" aria-label="Ver foto: Café + donut de azúcar"><img src="img/t/119.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + donut de azúcar</span><span class="p">2,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/120.jpg" data-n="Café + gofre de chocolate" data-p="3,50 €" aria-label="Ver foto: Café + gofre de chocolate"><img src="img/t/120.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + gofre de chocolate</span><span class="p">3,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/121.jpg" data-n="Café + crepe" data-p="4,50 €" aria-label="Ver foto: Café + crepe"><img src="img/t/121.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/122.jpg" data-n="Café + crepe de jamón dulce y queso" data-p="4,50 €" aria-label="Ver foto: Café + crepe de jamón dulce y queso"><img src="img/t/122.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + crepe de jamón dulce y queso</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/123.jpg" data-n="Café + mini bocadillo" data-p="2,90 €" aria-label="Ver foto: Café + mini bocadillo"><img src="img/t/123.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + mini bocadillo</span><span class="p">2,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/124.jpg" data-n="Café + medio bocadillo" data-p="3,30 €" aria-label="Ver foto: Café + medio bocadillo"><img src="img/t/124.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + medio bocadillo</span><span class="p">3,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/125.jpg" data-n="Café + tostada" data-p="2,90 €" aria-label="Ver foto: Café + tostada"><img src="img/t/125.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + tostada</span><span class="p">2,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/126.jpg" data-n="Café + bikini" data-p="3,90 €" aria-label="Ver foto: Café + bikini"><img src="img/t/126.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Café + bikini</span><span class="p">3,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/127.jpg" data-n="Refresco + frankfurt" data-p="3,90 €" aria-label="Ver foto: Refresco + frankfurt"><img src="img/t/127.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + frankfurt</span><span class="p">3,90 €</span></li>
+<li><button class="ph" type="button" data-full="img/128.jpg" data-n="Refresco + medio bocadillo" data-p="3,90 €" aria-label="Ver foto: Refresco + medio bocadillo"><img src="img/t/128.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Refresco + medio bocadillo</span><span class="p">3,90 €</span></li>
 </ul>
 </section>
 <section id="bocadillos"><h2>Bocadillos</h2>
 <h3>Bikinis</h3>
 <ul>
-<li><span class="n">Bikini</span><span class="d"></span><span class="p">3,00 €</span></li>
-<li><span class="n">Bikini de bacon y queso</span><span class="d"></span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/143.jpg" data-n="Bikini" data-p="3,00 €" aria-label="Ver foto: Bikini"><img src="img/t/143.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini</span><span class="p">3,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/144.jpg" data-n="Bikini de bacon y queso" data-p="4,50 €" aria-label="Ver foto: Bikini de bacon y queso"><img src="img/t/144.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bikini de bacon y queso</span><span class="p">4,50 €</span></li>
 </ul>
 <h3>Calientes</h3>
 <ul>
-<li><span class="n">Bocadillo de lomo</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Bocadillo de bacon</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Bocadillo de pechuga</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Medio bocadillo de lomo</span><span class="d"></span><span class="p">3,30 €</span></li>
-<li><span class="n">Medio bocadillo de bacon</span><span class="d"></span><span class="p">3,30 €</span></li>
-<li><span class="n">Medio bocadillo de pechuga</span><span class="d"></span><span class="p">3,30 €</span></li>
-<li><span class="n">Bocadillo de tortilla francesa</span><span class="d"></span><span class="p">4,50 €</span></li>
-<li><span class="n">Bocadillo de tortilla con atún</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Bocadillo de tortilla con queso</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Vegetal de pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Vegetal de atún</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Serranito</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Bocadillo de lomo, bacon y queso</span><span class="d"></span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/44.jpg" data-n="Bocadillo de lomo" data-p="5,00 €" aria-label="Ver foto: Bocadillo de lomo"><img src="img/t/44.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/131.jpg" data-n="Bocadillo de bacon" data-p="5,00 €" aria-label="Ver foto: Bocadillo de bacon"><img src="img/t/131.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de bacon</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/132.jpg" data-n="Bocadillo de pechuga" data-p="5,00 €" aria-label="Ver foto: Bocadillo de pechuga"><img src="img/t/132.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de pechuga</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/133.jpg" data-n="Medio bocadillo de lomo" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de lomo"><img src="img/t/133.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de lomo</span><span class="p">3,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/134.jpg" data-n="Medio bocadillo de bacon" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de bacon"><img src="img/t/134.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de bacon</span><span class="p">3,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/135.jpg" data-n="Medio bocadillo de pechuga" data-p="3,30 €" aria-label="Ver foto: Medio bocadillo de pechuga"><img src="img/t/135.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo de pechuga</span><span class="p">3,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/136.jpg" data-n="Bocadillo de tortilla francesa" data-p="4,50 €" aria-label="Ver foto: Bocadillo de tortilla francesa"><img src="img/t/136.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla francesa</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/137.jpg" data-n="Bocadillo de tortilla con atún" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con atún"><img src="img/t/137.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con atún</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/138.jpg" data-n="Bocadillo de tortilla con queso" data-p="5,00 €" aria-label="Ver foto: Bocadillo de tortilla con queso"><img src="img/t/138.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de tortilla con queso</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/139.jpg" data-n="Vegetal de pollo" data-p="6,50 €" aria-label="Ver foto: Vegetal de pollo"><img src="img/t/139.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de pollo</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/140.jpg" data-n="Vegetal de atún" data-p="6,50 €" aria-label="Ver foto: Vegetal de atún"><img src="img/t/140.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Vegetal de atún</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/141.jpg" data-n="Serranito" data-p="6,50 €" aria-label="Ver foto: Serranito"><img src="img/t/141.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Serranito</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/142.jpg" data-n="Bocadillo de lomo, bacon y queso" data-p="6,50 €" aria-label="Ver foto: Bocadillo de lomo, bacon y queso"><img src="img/t/142.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo de lomo, bacon y queso</span><span class="p">6,50 €</span></li>
 </ul>
 <h3>Extras</h3>
 <ul>
-<li><span class="n">Queso extra</span><span class="d"></span><span class="p">0,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/148.jpg" data-n="Queso extra" data-p="0,50 €" aria-label="Ver foto: Queso extra"><img src="img/t/148.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Queso extra</span><span class="p">0,50 €</span></li>
 </ul>
 <h3>Frankfurts</h3>
 <ul>
-<li><span class="n">Frankfurt pan de barra</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Medio frankfurt pan de barra</span><span class="d"></span><span class="p">3,30 €</span></li>
-<li><span class="n">Frankfurt perrito caliente</span><span class="d"></span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/145.jpg" data-n="Frankfurt pan de barra" data-p="5,00 €" aria-label="Ver foto: Frankfurt pan de barra"><img src="img/t/145.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt pan de barra</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/146.jpg" data-n="Medio frankfurt pan de barra" data-p="3,30 €" aria-label="Ver foto: Medio frankfurt pan de barra"><img src="img/t/146.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio frankfurt pan de barra</span><span class="p">3,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/147.jpg" data-n="Frankfurt perrito caliente" data-p="2,50 €" aria-label="Ver foto: Frankfurt perrito caliente"><img src="img/t/147.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Frankfurt perrito caliente</span><span class="p">2,50 €</span></li>
 </ul>
 <h3>Fríos</h3>
 <ul>
-<li><span class="n">Bocadillo frío (entero)</span><span class="d"></span><span class="p">4,50 €</span></li>
-<li><span class="n">Medio bocadillo frío</span><span class="d"></span><span class="p">3,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/129.jpg" data-n="Bocadillo frío (entero)" data-p="4,50 €" aria-label="Ver foto: Bocadillo frío (entero)"><img src="img/t/129.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bocadillo frío (entero)</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/130.jpg" data-n="Medio bocadillo frío" data-p="3,00 €" aria-label="Ver foto: Medio bocadillo frío"><img src="img/t/130.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Medio bocadillo frío</span><span class="p">3,00 €</span></li>
 </ul>
 </section>
 <section id="tapas-y-platos"><h2>Tapas y platos</h2>
 <h3>Arroces y fideos</h3>
 <ul>
-<li><span class="n">Arroz tres delicias con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Arroz tres delicias con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Arroz tres delicias con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
-<li><span class="n">Fideos tres delicias con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Fideos tres delicias con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Fideos tres delicias con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
-<li><span class="n">Sopa de ramen con gamba</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Sopa de ramen con pollo</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Sopa de ramen con marisco</span><span class="d"></span><span class="p">6,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/165.jpg" data-n="Arroz tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con gamba"><img src="img/t/165.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con gamba</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/166.jpg" data-n="Arroz tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Arroz tres delicias con pollo"><img src="img/t/166.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con pollo</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/167.jpg" data-n="Arroz tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Arroz tres delicias con marisco"><img src="img/t/167.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Arroz tres delicias con marisco</span><span class="p">6,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/168.jpg" data-n="Fideos tres delicias con gamba" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con gamba"><img src="img/t/168.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con gamba</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/169.jpg" data-n="Fideos tres delicias con pollo" data-p="6,50 €" aria-label="Ver foto: Fideos tres delicias con pollo"><img src="img/t/169.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con pollo</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/170.jpg" data-n="Fideos tres delicias con marisco" data-p="6,80 €" aria-label="Ver foto: Fideos tres delicias con marisco"><img src="img/t/170.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Fideos tres delicias con marisco</span><span class="p">6,80 €</span></li>
+<li><button class="ph" type="button" data-full="img/171.jpg" data-n="Sopa de ramen con gamba" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con gamba"><img src="img/t/171.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con gamba</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/172.jpg" data-n="Sopa de ramen con pollo" data-p="6,50 €" aria-label="Ver foto: Sopa de ramen con pollo"><img src="img/t/172.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con pollo</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/173.jpg" data-n="Sopa de ramen con marisco" data-p="6,80 €" aria-label="Ver foto: Sopa de ramen con marisco"><img src="img/t/173.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Sopa de ramen con marisco</span><span class="p">6,80 €</span></li>
 </ul>
 <h3>Platos combinados</h3>
 <ul>
-<li><span class="n">Combinado de lomo</span><span class="d"></span><span class="p">7,30 €</span></li>
-<li><span class="n">Combinado de pechuga de pollo</span><span class="d"></span><span class="p">7,30 €</span></li>
-<li><span class="n">Combinado de alitas de pollo</span><span class="d"></span><span class="p">7,30 €</span></li>
-<li><span class="n">Combinado de frankfurt</span><span class="d"></span><span class="p">7,30 €</span></li>
-<li><span class="n">Combinado de bacon</span><span class="d"></span><span class="p">7,30 €</span></li>
-<li><span class="n">Combinado de calamares</span><span class="d"></span><span class="p">8,35 €</span></li>
+<li><button class="ph" type="button" data-full="img/159.jpg" data-n="Combinado de lomo" data-p="7,30 €" aria-label="Ver foto: Combinado de lomo"><img src="img/t/159.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de lomo</span><span class="p">7,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/160.jpg" data-n="Combinado de pechuga de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de pechuga de pollo"><img src="img/t/160.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de pechuga de pollo</span><span class="p">7,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/161.jpg" data-n="Combinado de alitas de pollo" data-p="7,30 €" aria-label="Ver foto: Combinado de alitas de pollo"><img src="img/t/161.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de alitas de pollo</span><span class="p">7,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/162.jpg" data-n="Combinado de frankfurt" data-p="7,30 €" aria-label="Ver foto: Combinado de frankfurt"><img src="img/t/162.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de frankfurt</span><span class="p">7,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/163.jpg" data-n="Combinado de bacon" data-p="7,30 €" aria-label="Ver foto: Combinado de bacon"><img src="img/t/163.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de bacon</span><span class="p">7,30 €</span></li>
+<li><button class="ph" type="button" data-full="img/164.jpg" data-n="Combinado de calamares" data-p="8,35 €" aria-label="Ver foto: Combinado de calamares"><img src="img/t/164.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Combinado de calamares</span><span class="p">8,35 €</span></li>
 </ul>
 <h3>Tapas</h3>
 <ul>
-<li><span class="n">Chocos</span><span class="d"></span><span class="p">7,95 €</span></li>
-<li><span class="n">Bravas</span><span class="d"></span><span class="p">5,00 €</span></li>
-<li><span class="n">Patata frita</span><span class="d"></span><span class="p">4,50 €</span></li>
-<li><span class="n">Alitas de pollo (8 unidades)</span><span class="d"></span><span class="p">6,50 €</span></li>
-<li><span class="n">Jamón</span><span class="d"></span><span class="p">5,50 €</span></li>
-<li><span class="n">Lata de oliva</span><span class="d"></span><span class="p">2,50 €</span></li>
-<li><span class="n">Gyozas (8 unidades)</span><span class="d"></span><span class="p">5,50 €</span></li>
-<li><span class="n">Rollitos de primavera (12 unidades)</span><span class="d"></span><span class="p">5,50 €</span></li>
-<li><span class="n">Pinchos</span><span class="d"></span><span class="p">5,50 €</span></li>
-<li><span class="n">Rejos</span><span class="d"></span><span class="p">7,95 €</span></li>
+<li><button class="ph" type="button" data-full="img/149.jpg" data-n="Chocos" data-p="7,95 €" aria-label="Ver foto: Chocos"><img src="img/t/149.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Chocos</span><span class="p">7,95 €</span></li>
+<li><button class="ph" type="button" data-full="img/150.jpg" data-n="Bravas" data-p="5,00 €" aria-label="Ver foto: Bravas"><img src="img/t/150.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Bravas</span><span class="p">5,00 €</span></li>
+<li><button class="ph" type="button" data-full="img/151.jpg" data-n="Patata frita" data-p="4,50 €" aria-label="Ver foto: Patata frita"><img src="img/t/151.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Patata frita</span><span class="p">4,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/152.jpg" data-n="Alitas de pollo (8 unidades)" data-p="6,50 €" aria-label="Ver foto: Alitas de pollo (8 unidades)"><img src="img/t/152.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Alitas de pollo (8 unidades)</span><span class="p">6,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/153.jpg" data-n="Jamón" data-p="5,50 €" aria-label="Ver foto: Jamón"><img src="img/t/153.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Jamón</span><span class="p">5,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/154.jpg" data-n="Lata de oliva" data-p="2,50 €" aria-label="Ver foto: Lata de oliva"><img src="img/t/154.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Lata de oliva</span><span class="p">2,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/155.jpg" data-n="Gyozas (8 unidades)" data-p="5,50 €" aria-label="Ver foto: Gyozas (8 unidades)"><img src="img/t/155.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Gyozas (8 unidades)</span><span class="p">5,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/156.jpg" data-n="Rollitos de primavera (12 unidades)" data-p="5,50 €" aria-label="Ver foto: Rollitos de primavera (12 unidades)"><img src="img/t/156.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rollitos de primavera (12 unidades)</span><span class="p">5,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/157.jpg" data-n="Pinchos" data-p="5,50 €" aria-label="Ver foto: Pinchos"><img src="img/t/157.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Pinchos</span><span class="p">5,50 €</span></li>
+<li><button class="ph" type="button" data-full="img/158.jpg" data-n="Rejos" data-p="7,95 €" aria-label="Ver foto: Rejos"><img src="img/t/158.webp" alt="" width="256" height="256" loading="lazy" decoding="async"></button><span class="n">Rejos</span><span class="p">7,95 €</span></li>
 </ul>
 </section>
 </main>
-<footer></footer>
+<footer>Toca una foto para verla más grande.</footer>
+<dialog id="lb" aria-label="Foto del producto">
+  <button class="x" type="button" aria-label="Cerrar">×</button>
+  <img alt="">
+  <div class="cap"></div>
+</dialog>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var nav = document.querySelector('nav');
+  function mark(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute('data-s') === id;
+      a.classList.toggle('act', on);
+      if (on) {
+        var l = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        nav.scrollTo({ left: l, behavior: 'smooth' });
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-64px 0px -70% 0px' });
+    document.querySelectorAll('section').forEach(function (s) { io.observe(s); });
+  }
+  var dlg = document.getElementById('lb');
+  if (!dlg || !dlg.showModal) return;
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.cap');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.ph');
+    if (!b) return;
+    img.src = b.getAttribute('data-full');
+    cap.innerHTML = '';
+    var t = document.createElement('span'); t.textContent = b.getAttribute('data-n');
+    var p = document.createElement('b'); p.textContent = b.getAttribute('data-p');
+    cap.appendChild(t); cap.appendChild(p);
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', function () { dlg.close(); });
+})();
+</script>
 </body>
 </html>
